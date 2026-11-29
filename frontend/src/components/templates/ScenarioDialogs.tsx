@@ -745,6 +745,11 @@ export function ScenarioViewDialog({
     facets.regulatory_frameworks.length ? '/regulatory-requirements' : null,
   ).data
   const spanish = i18n.language.startsWith('es')
+  // One way forward per sheet: the copy in the reader's language, or the
+  // first one offered, is the primary button.
+  const uiLanguage = spanish ? 'es' : 'en'
+  const mainCopyLanguage =
+    copyLanguages?.find((language) => language === uiLanguage) ?? copyLanguages?.[0]
   const rooms = new Map((doc?.rooms ?? []).map((room) => [room.code, room.name]))
   const compression = doc?.msel?.time_compression ?? 1
   const brings = (['actors', 'threat_actors', 'tags', 'images', 'files'] as const).filter(
@@ -926,7 +931,7 @@ export function ScenarioViewDialog({
                 key={language}
                 type="button"
                 onClick={() => onCopy(language)}
-                className={onUse ? btnSecondary : btnPrimary}
+                className={!onUse && language === mainCopyLanguage ? btnPrimary : btnSecondary}
               >
                 {copyLanguages.length > 1
                   ? t('templates.scenarios.view.copyToOrganizationIn', {

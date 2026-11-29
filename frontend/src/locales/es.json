@@ -907,15 +907,15 @@
         "cast": "Actores simulados",
         "threatActors": "Actores de amenaza",
         "rooms": "Salas",
-        "placeholders_one": "Te pide {{count}} valor al copiarla (nombres, lugares, cifras); lo que dejes en blanco se puede completar después.",
-        "placeholders_other": "Te pide {{count}} valores al copiarla (nombres, lugares, cifras); lo que dejes en blanco se puede completar después.",
+        "placeholders_one": "Pide {{count}} valor al llevarla a un ejercicio (nombres, lugares, cifras); lo que dejes en blanco se puede completar después.",
+        "placeholders_other": "Pide {{count}} valores al llevarla a un ejercicio (nombres, lugares, cifras); lo que dejes en blanco se puede completar después.",
         "poll": "encuesta",
         "discussion": "discusión",
         "inRooms": "salas: {{rooms}}",
         "useInNewExercise": "Usar en un ejercicio nuevo",
         "copyToOrganization": "Copiar a mi organización",
         "copyToOrganizationIn": "Copiar a mi organización · {{language}}",
-        "pieces": "Una vez copiada, sus injects, actores simulados, actores de amenaza y etiquetas son del ejercicio: cámbialos allí o reutilízalos de uno en uno desde Biblioteca → Este ejercicio."
+        "pieces": "Una vez en un ejercicio, sus injects, actores simulados, actores de amenaza y etiquetas son de ese ejercicio: cámbialos allí o reutilízalos de uno en uno desde su Biblioteca → Este ejercicio."
       },
       "replaceLabel": "Sustituir «{{exercise}}» por «{{name}}»…",
       "replaceLabelUnnamed": "Sustituir este ejercicio por «{{name}}»…"

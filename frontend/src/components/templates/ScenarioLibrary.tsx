@@ -223,8 +223,8 @@ export function ScenarioLibrary({
           {t('templates.scenarios.columns.duration')}
         </th>
         <th className={panelTh}>{t('templates.scenarios.columns.audience')}</th>
-        <th className={`${panelTh} min-w-40`}>{t('templates.scenarios.columns.theme')}</th>
-        <th className={`${panelTh} min-w-56`}>{t('templates.scenarios.columns.format')}</th>
+        <th className={`${panelTh} min-w-32`}>{t('templates.scenarios.columns.theme')}</th>
+        <th className={`${panelTh} min-w-48`}>{t('templates.scenarios.columns.format')}</th>
         <th className={`${panelTh} whitespace-nowrap`}>
           {t('templates.scenarios.columns.availableIn')}
         </th>
@@ -247,7 +247,7 @@ export function ScenarioLibrary({
         <td className={`${panelTd} text-sm whitespace-nowrap tabular-nums`}>
           <ScenarioDuration facets={facets} />
         </td>
-        <td className={`${panelTd} text-sm whitespace-nowrap`}>
+        <td className={`${panelTd} text-sm`}>
           <ScenarioAudience facets={facets} />
         </td>
         <td className={panelTd}>

@@ -907,15 +907,15 @@
         "cast": "Simulated actors",
         "threatActors": "Threat actors",
         "rooms": "Rooms",
-        "placeholders_one": "It asks for {{count}} value when you copy it (names, places, figures); what you leave blank can be filled in later.",
-        "placeholders_other": "It asks for {{count}} values when you copy it (names, places, figures); what you leave blank can be filled in later.",
+        "placeholders_one": "It asks for {{count}} value when it goes onto an exercise (names, places, figures); what you leave blank can be filled in later.",
+        "placeholders_other": "It asks for {{count}} values when it goes onto an exercise (names, places, figures); what you leave blank can be filled in later.",
         "poll": "poll",
         "discussion": "discussion",
         "inRooms": "rooms: {{rooms}}",
         "useInNewExercise": "Use in a new exercise",
         "copyToOrganization": "Copy to my organization",
         "copyToOrganizationIn": "Copy to my organization · {{language}}",
-        "pieces": "Once copied, its injects, simulated actors, threat actors and tags belong to the exercise: change them there, or reuse them one by one from Library → This exercise."
+        "pieces": "Once on an exercise, its injects, simulated actors, threat actors and tags belong to that exercise: change them there, or reuse them one by one from its Library → This exercise."
       },
       "replaceLabel": "Replace “{{exercise}}” with “{{name}}”…",
       "replaceLabelUnnamed": "Replace this exercise with “{{name}}”…"
