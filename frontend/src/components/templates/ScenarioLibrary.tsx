@@ -16,14 +16,7 @@ import {
   linkAccent,
 } from '../../lib/buttonStyles'
 import { libraryEmptyClass, libraryLevels, type LibraryPermissions } from '../../lib/libraryLevels'
-import {
-  panelMainTh,
-  panelTableHeadRow,
-  panelTbody,
-  panelTd,
-  panelTh,
-  panelTr,
-} from '../../lib/panelStyles'
+import { panelTableHeadRow, panelTbody, panelTd, panelTh, panelTr } from '../../lib/panelStyles'
 import type { ExerciseScenario, ScenarioSource, ScenarioSummary } from '../../lib/scenarios'
 import { NO_FACETS, SCENARIO_COUNT_KEYS } from '../../lib/scenarios'
 import { EditButton } from '../common/EditButton'
@@ -215,34 +208,37 @@ export function ScenarioLibrary({
       onChange={(key, value) => filter.set({ [key]: value })}
     />
   )
-  const head = (extra: string[] = []) => (
+  const head = () => (
     <thead>
       <tr className={panelTableHeadRow}>
-        <th className={panelMainTh}>{t('templates.scenarios.columns.scenario')}</th>
+        {/* Narrower than a table's usual main column: this one carries six
+            more, and has to fit a laptop's width with the menu unfolded. */}
+        <th className={`${panelTh} w-full min-w-56`}>
+          {t('templates.scenarios.columns.scenario')}
+        </th>
         <th className={`${panelTh} whitespace-nowrap`}>
           {t('templates.scenarios.columns.duration')}
         </th>
         <th className={panelTh}>{t('templates.scenarios.columns.audience')}</th>
         <th className={`${panelTh} min-w-32`}>{t('templates.scenarios.columns.theme')}</th>
-        <th className={`${panelTh} min-w-48`}>{t('templates.scenarios.columns.format')}</th>
+        <th className={`${panelTh} min-w-44`}>{t('templates.scenarios.columns.format')}</th>
         <th className={`${panelTh} whitespace-nowrap`}>
           {t('templates.scenarios.columns.availableIn')}
         </th>
-        {extra.map((label) => (
-          <th key={label} className={panelTh}>
-            {label}
-          </th>
-        ))}
         <th className={`${panelTh} w-44 text-right`}>{t('common.table.actions')}</th>
       </tr>
     </thead>
   )
-  const cells = (item: ScenarioSummary) => {
+  /** `below`: marks under the name and description. The organization's
+   * rows carry their origin there, not in a column of its own: with it and
+   * their extra actions the table no longer fitted a laptop's width. */
+  const cells = (item: ScenarioSummary, below?: React.ReactNode) => {
     const facets = item.facets ?? NO_FACETS
     return (
       <>
         <td className={panelTd}>
           <LibraryItemText title={item.name} description={item.description} />
+          {below}
         </td>
         <td className={`${panelTd} text-sm whitespace-nowrap tabular-nums`}>
           <ScenarioDuration facets={facets} />
@@ -449,31 +445,31 @@ export function ScenarioLibrary({
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left">
-              {head([t('templates.actors.columns.origin')])}
+              {head()}
               <tbody className={panelTbody}>
                 {items.map((item) => {
                   const url = `${collection}/${item.id}`
                   return (
                     <tr key={item.id} className={panelTr}>
-                      {cells(item)}
-                      <td className={panelTd}>
-                        <span className="flex flex-wrap gap-1">
+                      {cells(
+                        item,
+                        <span className="mt-1.5 flex flex-wrap gap-1">
+                          <span className="sr-only">{t('templates.actors.columns.origin')}: </span>
                           <ActorOriginBadge origin={item.origin} kind="scenarios" />
                           <DisabledBadge item={item} />
-                        </span>
-                      </td>
+                        </span>,
+                      )}
                       <td className={panelTd}>
                         <div className={libraryActionsCellClass}>
                           <div className="contents">
-                            {manage ? (
+                            <ViewButton
+                              label={t('templates.scenarios.viewLabel', { name: item.name })}
+                              onClick={() => setViewing({ item, level: 'organization' })}
+                            />
+                            {manage && (
                               <EditButton
                                 label={t('templates.scenarios.editLabel', { name: item.name })}
                                 onClick={() => setEditing(item)}
-                              />
-                            ) : (
-                              <ViewButton
-                                label={t('templates.scenarios.viewLabel', { name: item.name })}
-                                onClick={() => setViewing({ item, level: 'organization' })}
                               />
                             )}
                             {!item.disabled_at && startButton(item, 'organization')}

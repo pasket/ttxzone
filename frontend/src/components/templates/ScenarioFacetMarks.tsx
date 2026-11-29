@@ -61,7 +61,9 @@ export function ScenarioAudience({ facets }: { facets: ScenarioFacets }) {
         —
       </span>
     )
-  return <>{facets.levels.map((level) => t(`creator.needs.levels.${level}`)).join(' · ')}</>
+  // A no-break space before each separator: when a narrow column breaks
+  // the line, the dot stays with its level, never on a line of its own.
+  return <>{facets.levels.map((level) => t(`creator.needs.levels.${level}`)).join('\u00a0· ')}</>
 }
 
 /** How long the session runs. */
