@@ -696,9 +696,19 @@ export function ScenarioEditDialog({
 const factLabelClass = 'text-xs text-paper-ink/60 dark:text-fg-faint'
 
 /** One fact of a template's sheet: what it is, then its value. */
-function Fact({ label, children }: { label: string; children: React.ReactNode }) {
+/** `wide`: a fact made of chips takes the whole row on a phone, where
+ * half a row is narrower than one chip. */
+function Fact({
+  label,
+  wide = false,
+  children,
+}: {
+  label: string
+  wide?: boolean
+  children: React.ReactNode
+}) {
   return (
-    <div className="min-w-0">
+    <div className={wide ? 'col-span-full min-w-0 sm:col-span-1' : 'min-w-0'}>
       <dt className={factLabelClass}>{label}</dt>
       <dd className="mt-0.5 text-sm">{children}</dd>
     </div>
@@ -778,11 +788,11 @@ export function ScenarioViewDialog({
                     .join(' · ')}
                 </Fact>
               )}
-              <Fact label={t('templates.scenarios.view.format')}>
+              <Fact wide label={t('templates.scenarios.view.format')}>
                 <ScenarioFormatMarks facets={facets} />
               </Fact>
               {facets.tags.length > 0 && (
-                <Fact label={t('templates.scenarios.counts.tags')}>
+                <Fact wide label={t('templates.scenarios.counts.tags')}>
                   <span className="flex flex-wrap gap-1">
                     {facets.tags.map((tag) => (
                       <TagChip

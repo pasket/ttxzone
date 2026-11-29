@@ -90,23 +90,26 @@ export function TemplatePickerDialog({
           </h2>
           <p className={mutedClass}>{t('templates.picker.intro')}</p>
         </div>
-        <div className="rounded-sm border border-panel-line [&>div]:border-b-0">
-          <LibraryFilterBar
-            legend={t('templates.scenarios.filters.label')}
-            searchLabel={t('templates.picker.search')}
-            searchPlaceholder={t('templates.scenarios.filters.searchPlaceholder')}
-            selects={selects}
-            values={values}
-            onChange={(key, value) => setValues((current) => ({ ...current, [key]: value }))}
-          />
-        </div>
-        {loading && (
-          <p className={mutedClass} role="status">
-            {t('templates.scenarios.loading')}
-          </p>
-        )}
-        {nothing && <p className={mutedClass}>{t('templates.picker.empty')}</p>}
-        <div className="max-h-[60vh] space-y-5 overflow-y-auto">
+        {/* One scroller for the filters and the list: on a phone the filters
+            stack and scroll away with it, or they would leave it no room;
+            from `sm` up they stay in sight. */}
+        <div className="max-h-[65vh] space-y-4 overflow-y-auto">
+          <div className="rounded-sm border border-panel-line bg-paper-surface-raised sm:sticky sm:top-0 sm:z-10 dark:bg-surface-raised [&>div]:border-b-0">
+            <LibraryFilterBar
+              legend={t('templates.scenarios.filters.label')}
+              searchLabel={t('templates.picker.search')}
+              searchPlaceholder={t('templates.scenarios.filters.searchPlaceholder')}
+              selects={selects}
+              values={values}
+              onChange={(key, value) => setValues((current) => ({ ...current, [key]: value }))}
+            />
+          </div>
+          {loading && (
+            <p className={mutedClass} role="status">
+              {t('templates.scenarios.loading')}
+            </p>
+          )}
+          {nothing && <p className={mutedClass}>{t('templates.picker.empty')}</p>}
           {groups.map(
             (group) =>
               group.items.length > 0 && (
@@ -127,7 +130,10 @@ export function TemplatePickerDialog({
                         languages: item.languages,
                       }
                       return (
-                        <li key={item.id} className="flex items-start gap-4 px-4 py-3">
+                        <li
+                          key={item.id}
+                          className="flex flex-col gap-3 px-4 py-3 sm:flex-row sm:items-start sm:gap-4"
+                        >
                           <div className="min-w-0 flex-1">
                             <LibraryItemText title={item.name} description={item.description} />
                             <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-paper-ink/60 dark:text-fg-muted">
