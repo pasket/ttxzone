@@ -237,6 +237,7 @@ describe('CreatorInvitationsSection by email', () => {
   it('sends to the typed addresses and reports each one', async () => {
     mockStatus = 'ready'
     const sent: unknown[] = []
+    let listed = 0
     stubFetchWithPendingCount(
       (input, init) => {
         const url = String(input)
@@ -253,7 +254,8 @@ describe('CreatorInvitationsSection by email', () => {
             201,
           )
         }
-        if (url.includes('/email-invitations'))
+        if (url.includes('/email-invitations')) {
+          listed += 1
           return list([
             {
               id: 'inv-1',
@@ -268,6 +270,7 @@ describe('CreatorInvitationsSection by email', () => {
               revoked_at: null,
             },
           ])
+        }
         if (url.includes('/invitation-tokens')) return list([])
         return json({ items: [] })
       },
@@ -289,5 +292,8 @@ describe('CreatorInvitationsSection by email', () => {
     expect(await screen.findByText('Result of the last send')).toBeInTheDocument()
     expect(sent).toEqual([{ emails: ['pat@example.com', 'lee@example.com'] }])
     expect(screen.getByText('Already a Player: not sent')).toBeInTheDocument()
+    // The list reloads after a send: let that request go out while fetch is
+    // still stubbed, or it lands on the real one once the test is over.
+    await waitFor(() => expect(listed).toBe(2))
   })
 })
