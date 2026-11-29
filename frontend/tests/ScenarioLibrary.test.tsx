@@ -96,7 +96,7 @@ describe('ScenarioLibrary', () => {
     renderLibrary('/admin/library/scenarios')
 
     fireEvent.click(await screen.findByLabelText('Duplicate Ransomware with double extortion'))
-    expect(screen.queryByRole('button', { name: 'Replace this exercise…' })).not.toBeInTheDocument()
+    expect(screen.queryByLabelText(/^Replace “/)).not.toBeInTheDocument()
     // The library holds one language: it's picked here, not by the profile.
     fireEvent.click(screen.getByRole('button', { name: 'To my organization · Spanish' }))
 
@@ -130,8 +130,9 @@ describe('ScenarioLibrary', () => {
     })
     renderLibrary('/creator/ttx-1/library/scenarios')
 
-    fireEvent.click(await screen.findByLabelText('Duplicate Ransomware with double extortion'))
-    fireEvent.click(screen.getByRole('button', { name: 'Replace this exercise…' }))
+    fireEvent.click(
+      await screen.findByLabelText('Replace “Q4 drill” with “Ransomware with double extortion”…'),
+    )
     const dialog = await screen.findByRole('dialog')
     const sent = () => fetchMock.mock.calls.at(-1)?.[1]?.body
     await waitFor(() =>
@@ -206,8 +207,12 @@ describe('ScenarioLibrary', () => {
     })
     renderLibrary('/creator/ttx-1/library/scenarios')
 
-    fireEvent.click(await screen.findByLabelText('Duplicate Ransomware with double extortion'))
-    fireEvent.click(screen.getByRole('button', { name: 'To a new exercise' }))
+    // The row's own action: not inside the Duplicate menu.
+    fireEvent.click(
+      await screen.findByRole('button', {
+        name: 'Use “Ransomware with double extortion” in a new exercise',
+      }),
+    )
     const dialog = await screen.findByRole('dialog')
     expect(await within(dialog).findByText('Template: Ransomware · English')).toBeInTheDocument()
     // Nothing is lost: no warning, no name to type.
@@ -222,6 +227,147 @@ describe('ScenarioLibrary', () => {
     expect(fetchMock.mock.calls.some(([url]) => String(url).includes('/scenario/apply'))).toBe(
       false,
     )
+  })
+
+  it('tells templates apart by what carries over, and filters by it', async () => {
+    const facets = {
+      duration_minutes: 170,
+      levels: ['strategic', 'tactical'],
+      capabilities: ['crisis_decision_making'],
+      regulatory_frameworks: [],
+      tags: [
+        { id: 'ransomware', group: 'threat', name: 'Ransomware', color: 'rose', custom_hex: null },
+      ],
+      polls: 0,
+      discussions: 0,
+      contingent: 1,
+      rooms: 0,
+      meters: 0,
+      placeholders: 0,
+    }
+    const rooms = {
+      ...ransomware,
+      id: 'three-rooms',
+      name: 'Three rooms, one crisis',
+      facets: {
+        ...facets,
+        duration_minutes: 120,
+        capabilities: ['continuity_recovery'],
+        tags: [
+          {
+            id: 'supply-chain',
+            group: 'threat',
+            name: 'Supply chain',
+            color: 'rose',
+            custom_hex: null,
+          },
+        ],
+        polls: 4,
+        rooms: 3,
+        contingent: 0,
+      },
+    }
+    stubApi({
+      'GET /scenario-catalog': [json(200, { items: [{ ...ransomware, facets }, rooms] })],
+      'GET /organizations/org-1/scenarios': [json(200, { items: [] })],
+    })
+    renderLibrary('/creator/ttx-1/library/scenarios')
+
+    const basic = (await screen.findByText('Ransomware with double extortion')).closest('tr')!
+    expect(within(basic).getByText('170 min')).toBeInTheDocument()
+    expect(within(basic).getByText('Strategic · Tactical')).toBeInTheDocument()
+    expect(within(basic).getByText('Basic')).toBeInTheDocument()
+    expect(within(basic).getByText('1 contingent')).toBeInTheDocument()
+    const advanced = screen.getByText('Three rooms, one crisis').closest('tr')!
+    expect(within(advanced).getByText('4 polls')).toBeInTheDocument()
+    expect(within(advanced).getByText('3 rooms')).toBeInTheDocument()
+    expect(within(advanced).queryByText('Basic')).not.toBeInTheDocument()
+
+    // Neither names a framework: a filter with nothing to pick isn't offered.
+    expect(screen.queryByLabelText('Framework')).not.toBeInTheDocument()
+    fireEvent.change(screen.getByLabelText('Format'), { target: { value: 'rooms' } })
+    expect(screen.queryByText('Ransomware with double extortion')).not.toBeInTheDocument()
+    expect(screen.getByText('Three rooms, one crisis')).toBeInTheDocument()
+    fireEvent.change(screen.getByLabelText('Format'), { target: { value: 'basic' } })
+    expect(screen.getByText('Ransomware with double extortion')).toBeInTheDocument()
+    expect(screen.queryByText('Three rooms, one crisis')).not.toBeInTheDocument()
+    fireEvent.change(screen.getByLabelText('Format'), { target: { value: '' } })
+    fireEvent.change(screen.getByLabelText('Capability exercised'), {
+      target: { value: 'continuity_recovery' },
+    })
+    expect(screen.queryByText('Ransomware with double extortion')).not.toBeInTheDocument()
+    // The search reads the tags too.
+    fireEvent.change(screen.getByLabelText('Capability exercised'), { target: { value: '' } })
+    fireEvent.change(screen.getByLabelText('Search'), { target: { value: 'supply' } })
+    expect(screen.queryByText('Ransomware with double extortion')).not.toBeInTheDocument()
+    expect(screen.getByText('Three rooms, one crisis')).toBeInTheDocument()
+  })
+
+  it('a template’s sheet says what it holds and starts an exercise from there', async () => {
+    const document = {
+      language: 'en',
+      exercise: { name: ransomware.name, description: ransomware.description },
+      needs: { objectives: [{ code: 'OBJ-01', title: 'Committee takes command', statement: '' }] },
+      msel: {
+        title: 'Locked out',
+        summary: 'Early on a Monday.',
+        time_compression: 10,
+        phases: [{ code: 'PH-01', name: 'Detection', situation_update: '' }],
+        injects: [
+          {
+            code: 'POL-01',
+            title: 'Pay or not',
+            phase_code: 'PH-01',
+            kind: 'mandatory',
+            format: 'poll',
+            room_codes: ['RM-01'],
+            offset_minutes: 5,
+          },
+        ],
+        threat_actors: [{ code: 'THR-01', name: 'Wizard Spider' }],
+      },
+      cast: [{ code: 'ACT-01', name: 'SOC' }],
+      rooms: [{ code: 'RM-01', name: 'Town hall' }],
+    }
+    const facets = {
+      duration_minutes: 170,
+      levels: ['strategic'],
+      capabilities: ['crisis_decision_making'],
+      regulatory_frameworks: [],
+      tags: [],
+      polls: 1,
+      discussions: 0,
+      contingent: 0,
+      rooms: 1,
+      meters: 0,
+      placeholders: 2,
+    }
+    const report = { ok: true, errors: [], warnings: [], name: 'Ransomware', counts, variables: [] }
+    routes({
+      'GET /scenario-catalog/ransomware': [json(200, { ...ransomware, facets, document })],
+      'POST /organizations/org-1/exercises/from-scenario': [
+        json(200, { ...report, language: 'en', replaces: null }),
+      ],
+    })
+    renderLibrary('/creator/ttx-1/library/scenarios')
+
+    fireEvent.click(await screen.findByLabelText('View Ransomware with double extortion'))
+    const sheet = await screen.findByRole('dialog')
+    expect(
+      await within(sheet).findByText('170 min of session · scenario time ×10'),
+    ).toBeInTheDocument()
+    expect(within(sheet).getByText('Crisis committee activation and decisions')).toBeInTheDocument()
+    expect(within(sheet).getByText(/poll · rooms: Town hall/)).toBeInTheDocument()
+    expect(within(sheet).getByText('Wizard Spider')).toBeInTheDocument()
+    expect(within(sheet).getByText(/It asks for 2 values/)).toBeInTheDocument()
+    // A Planner copies nothing to the organization from here.
+    expect(
+      within(sheet).queryByRole('button', { name: /Copy to my organization/ }),
+    ).not.toBeInTheDocument()
+
+    fireEvent.click(within(sheet).getByRole('button', { name: 'Use in a new exercise' }))
+    const dialog = await screen.findByRole('dialog')
+    expect(await within(dialog).findByText('Template: Ransomware · English')).toBeInTheDocument()
   })
 
   it('in Admin, manages the organization’s scenarios', async () => {
@@ -244,9 +390,9 @@ describe('ScenarioLibrary', () => {
     expect(screen.queryByRole('button', { name: 'Add from a file' })).not.toBeInTheDocument()
     expect(screen.queryByLabelText('Edit Our ransomware')).not.toBeInTheDocument()
     expect(screen.queryByLabelText('Export Our ransomware')).not.toBeInTheDocument()
-    fireEvent.click(screen.getByLabelText('Duplicate Our ransomware'))
-    expect(screen.queryByRole('button', { name: 'To my organization' })).not.toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Replace this exercise…' })).toBeInTheDocument()
+    // Nothing to duplicate for a Planner: no menu, and replacing is its own action.
+    expect(screen.queryByLabelText('Duplicate Our ransomware')).not.toBeInTheDocument()
+    expect(screen.getByLabelText('Replace “Q4 drill” with “Our ransomware”…')).toBeInTheDocument()
   })
 
   it('checks first, warns, and overwrites only once the exercise name is typed', async () => {
@@ -272,8 +418,7 @@ describe('ScenarioLibrary', () => {
     })
     renderLibrary('/creator/ttx-1/library/scenarios?tab=organization')
 
-    fireEvent.click(await screen.findByLabelText('Duplicate Our ransomware'))
-    fireEvent.click(screen.getByRole('button', { name: 'Replace this exercise…' }))
+    fireEvent.click(await screen.findByLabelText('Replace “Q4 drill” with “Our ransomware”…'))
     const dialog = await screen.findByRole('dialog')
     expect(await within(dialog).findByText(/No errors found/)).toBeInTheDocument()
     expect(
@@ -357,8 +502,7 @@ describe('ScenarioLibrary', () => {
     })
     renderLibrary('/creator/ttx-1/library/scenarios?tab=organization')
 
-    fireEvent.click(await screen.findByLabelText('Duplicate Our ransomware'))
-    fireEvent.click(screen.getByRole('button', { name: 'Replace this exercise…' }))
+    fireEvent.click(await screen.findByLabelText('Replace “Q4 drill” with “Our ransomware”…'))
     const dialog = await screen.findByRole('dialog')
     const group = await within(dialog).findByRole('textbox', { name: /\{group_name\}/ })
     expect(group).toHaveValue('Acme Energy')
@@ -420,8 +564,7 @@ describe('ScenarioLibrary', () => {
     })
     renderLibrary('/creator/ttx-1/library/scenarios?tab=organization')
 
-    fireEvent.click(await screen.findByLabelText('Duplicate Our ransomware'))
-    fireEvent.click(screen.getByRole('button', { name: 'Replace this exercise…' }))
+    fireEvent.click(await screen.findByLabelText('Replace “Q4 drill” with “Our ransomware”…'))
     const dialog = await screen.findByRole('dialog')
     const brand = await within(dialog).findByRole('textbox', { name: /\{brand\}/ })
     // Suggested, never written in on its own.

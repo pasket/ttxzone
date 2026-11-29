@@ -16,7 +16,7 @@ Una dependencia de código abierto envenenada en la plataforma regional de servi
 
 ## Objetivos
 
-- **OBJ-01** Servicios esenciales en papel
+- **OBJ-01** Cada administración mantiene su servicio esencial
 - **OBJ-02** Una sola imagen de la situación
 - **OBJ-03** Notificar a tiempo, hablar una vez
 
@@ -184,7 +184,7 @@ Jueves, 10:00. Dos días después, aparecen en internet datos de los vecinos.
     "objectives": [
       {
         "code": "OBJ-01",
-        "title": "Servicios esenciales en papel",
+        "title": "Cada administración mantiene su servicio esencial",
         "statement": "Cada administración decide en 20 minutos cómo sigue prestando su servicio esencial a los vecinos sin la plataforma, y nombra a quien responde de ello.",
         "capability": "continuity_recovery",
         "need_codes": [

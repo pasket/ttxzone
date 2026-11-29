@@ -6,11 +6,12 @@ import { useAuth } from '../../hooks/useAuth'
 import { useToast } from '../../hooks/useToast'
 import { apiFetch } from '../../lib/api'
 import { orgProposalAppliedUrl } from '../../lib/assistant'
-import { linkAccent } from '../../lib/buttonStyles'
+import { btnSecondary } from '../../lib/buttonStyles'
 import { ttxOptionsForModule } from '../../lib/moduleAccess'
 import type { ScenarioSource } from '../../lib/scenarios'
 import type { AssistantOrgProposal } from '../../lib/types'
 import { OrgProposalsPanel } from '../assistant/OrgProposalsPanel'
+import { Panel } from '../common/Panel'
 import { SectionHeader } from '../common/SectionHeader'
 import { ScenarioApplyDialog } from '../templates/ScenarioDialogs'
 import { TemplatePickerDialog } from '../templates/TemplatePickerDialog'
@@ -19,9 +20,10 @@ import { ExerciseForm } from './ExerciseForm'
 /** Creator -> New exercise (/creator/exercises/new): the create form on
  * its own page, reached from the Exercise page's "New exercise" action or
  * the ContextBar when there's no exercise yet. On save the new exercise
- * becomes the active one and its page opens. A quieter way in: start from
- * an exercise template (the Library's, or a .ttx.md file), checked and
- * created by `ScenarioApplyDialog`. */
+ * becomes the active one and its page opens. Two ways in, the quicker
+ * first: start from an exercise template (the Library's, or a .ttx.md
+ * file), checked and created by `ScenarioApplyDialog`, or from scratch
+ * with the form. */
 export function CreatorExerciseCreateSection() {
   const { t } = useTranslation()
   const { showToast } = useToast()
@@ -40,23 +42,21 @@ export function CreatorExerciseCreateSection() {
   return (
     <div className="space-y-6">
       <SectionHeader title={t('creator.exercise.newExercise')} />
-      <p className="text-sm text-paper-ink/70 dark:text-fg-muted">
-        {t('creator.exercise.fromTemplate.intro')}{' '}
-        <button
-          type="button"
-          onClick={() => setPicking(true)}
-          className={`font-medium underline-offset-2 hover:underline ${linkAccent}`}
-        >
-          {t('creator.exercise.fromTemplate.choose')}
-        </button>
-        <span aria-hidden="true"> · </span>
-        <button
-          type="button"
-          onClick={() => setStarting({})}
-          className={`font-medium underline-offset-2 hover:underline ${linkAccent}`}
-        >
-          {t('creator.exercise.fromTemplate.import')}
-        </button>
+      <Panel
+        title={t('creator.exercise.fromTemplate.title')}
+        description={t('creator.exercise.fromTemplate.description')}
+      >
+        <div className="flex flex-wrap gap-2">
+          <button type="button" onClick={() => setPicking(true)} className={btnSecondary}>
+            {t('creator.exercise.fromTemplate.choose')}
+          </button>
+          <button type="button" onClick={() => setStarting({})} className={btnSecondary}>
+            {t('creator.exercise.fromTemplate.import')}
+          </button>
+        </div>
+      </Panel>
+      <p className="text-sm font-medium text-paper-ink/70 dark:text-fg-muted">
+        {t('creator.exercise.fromTemplate.scratch')}
       </p>
       <OrgProposalsPanel
         organizationId={activeOrganizationId}

@@ -21012,6 +21012,133 @@
         "title": "ScenarioExpectedAction",
         "type": "object"
       },
+      "ScenarioFacetTag": {
+        "description": "A tag the scenario carries. `id` and `group` are set for a TTX-Zone\ntag (its catalog id and group), so a library can filter by theme.",
+        "properties": {
+          "color": {
+            "$ref": "#/components/schemas/TagColor"
+          },
+          "custom_hex": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Custom Hex"
+          },
+          "group": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Group"
+          },
+          "id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Id"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "color"
+        ],
+        "title": "ScenarioFacetTag",
+        "type": "object"
+      },
+      "ScenarioFacets": {
+        "description": "What tells one scenario from another in a list, read from its\ndocument: how long it runs, who it is for, what it exercises and which\nsession formats it uses.",
+        "properties": {
+          "capabilities": {
+            "items": {
+              "$ref": "#/components/schemas/Capability"
+            },
+            "title": "Capabilities",
+            "type": "array"
+          },
+          "contingent": {
+            "default": 0,
+            "title": "Contingent",
+            "type": "integer"
+          },
+          "discussions": {
+            "default": 0,
+            "title": "Discussions",
+            "type": "integer"
+          },
+          "duration_minutes": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Duration Minutes"
+          },
+          "levels": {
+            "items": {
+              "$ref": "#/components/schemas/ExerciseLevel"
+            },
+            "title": "Levels",
+            "type": "array"
+          },
+          "meters": {
+            "default": 0,
+            "title": "Meters",
+            "type": "integer"
+          },
+          "placeholders": {
+            "default": 0,
+            "title": "Placeholders",
+            "type": "integer"
+          },
+          "polls": {
+            "default": 0,
+            "title": "Polls",
+            "type": "integer"
+          },
+          "regulatory_frameworks": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Regulatory Frameworks",
+            "type": "array"
+          },
+          "rooms": {
+            "default": 0,
+            "title": "Rooms",
+            "type": "integer"
+          },
+          "tags": {
+            "items": {
+              "$ref": "#/components/schemas/ScenarioFacetTag"
+            },
+            "title": "Tags",
+            "type": "array"
+          }
+        },
+        "title": "ScenarioFacets",
+        "type": "object"
+      },
       "ScenarioFile": {
         "additionalProperties": false,
         "description": "An inject file, embedded (base64) byte for byte, with its SHA-256\n(checked on import).",
@@ -22124,6 +22251,9 @@
           "document": {
             "$ref": "#/components/schemas/ScenarioDocumentV9"
           },
+          "facets": {
+            "$ref": "#/components/schemas/ScenarioFacets"
+          },
           "format_version": {
             "title": "Format Version",
             "type": "integer"
@@ -22311,6 +22441,9 @@
               }
             ],
             "title": "Disabled At"
+          },
+          "facets": {
+            "$ref": "#/components/schemas/ScenarioFacets"
           },
           "format_version": {
             "title": "Format Version",

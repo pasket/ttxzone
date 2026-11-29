@@ -241,7 +241,7 @@ describe('Control center in rooms', () => {
     expect(body(fetchMock)).toEqual({ to: 'main' })
 
     fireEvent.click(
-      panel.getByRole('button', { name: 'Send the Players of Blue back to their room' }),
+      panel.getByRole('button', { name: 'Send the Players of “Blue” back to their room' }),
     )
     await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(2))
     expect(body(fetchMock, 1)).toEqual({ to: 'room', room_code: 'RM-01' })

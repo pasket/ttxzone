@@ -13,18 +13,22 @@ import { contentLanguage } from '../../lib/injectLibrary'
 import { btnDanger, btnPrimary, btnSecondary, inputBase } from '../../lib/buttonStyles'
 import { panelTableHeadRow, panelTbody, panelTd, panelTh, panelTr } from '../../lib/panelStyles'
 import {
+  NO_FACETS,
   SCENARIO_COUNT_KEYS,
   SCENARIO_FILE_ACCEPT,
   type ScenarioCheck,
   type ScenarioRead,
   type ScenarioSource,
 } from '../../lib/scenarios'
-import type { ContentLanguage } from '../../lib/types'
+import { frameworkLabel } from '../../lib/needsForm'
+import type { ContentLanguage, RegulatoryCatalog } from '../../lib/types'
 import { ButtonSpinner } from '../common/ButtonSpinner'
 import { CodeRef } from '../common/CodeRef'
 import { Modal } from '../common/Modal'
+import { TagChip } from '../common/TagChip'
 import { DiscardConfirm } from '../common/DiscardConfirm'
 import { Field, Select } from '../creator/needs/fields'
+import { ScenarioAudience, ScenarioFormatMarks } from './ScenarioFacetMarks'
 import { VariableFields } from './VariableFields'
 
 const mutedClass = 'text-sm text-pretty text-paper-ink/70 dark:text-fg-muted'
@@ -689,11 +693,53 @@ export function ScenarioEditDialog({
   )
 }
 
-/** A scenario read-only: what it's about, its objectives and its storyline. */
-export function ScenarioViewDialog({ url, onClose }: { url: string; onClose: () => void }) {
-  const { t } = useTranslation()
+const factLabelClass = 'text-xs text-paper-ink/60 dark:text-fg-faint'
+
+/** One fact of a template's sheet: what it is, then its value. */
+function Fact({ label, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <div className="min-w-0">
+      <dt className={factLabelClass}>{label}</dt>
+      <dd className="mt-0.5 text-sm">{children}</dd>
+    </div>
+  )
+}
+
+/** An exercise template in full, to decide on it without copying it: what
+ * tells it apart (duration, audience, what it exercises, the session
+ * formats it uses), its story, its objectives and injects by phase, and
+ * the pieces it brings -- with the way to use it at the bottom, so the
+ * reader doesn't go back to the list for it. Its setting is context, said
+ * as such: a template written for a hospital still serves a utility. */
+export function ScenarioViewDialog({
+  url,
+  onClose,
+  onUse,
+  copyLanguages,
+  onCopy,
+}: {
+  url: string
+  onClose: () => void
+  /** Start a new exercise from it (whoever designs exercises). */
+  onUse?: () => void
+  /** Copy it to the organization's library, in one of these languages
+   * (a Program Manager, on a TTX-Zone template). */
+  copyLanguages?: readonly ContentLanguage[]
+  onCopy?: (language: ContentLanguage) => void
+}) {
+  const { t, i18n } = useTranslation()
   const { data, error } = useApiResource<ScenarioRead>(url)
   const doc = data?.document
+  const facets = data?.facets ?? NO_FACETS
+  const regulations = useApiResource<RegulatoryCatalog>(
+    facets.regulatory_frameworks.length ? '/regulatory-requirements' : null,
+  ).data
+  const spanish = i18n.language.startsWith('es')
+  const rooms = new Map((doc?.rooms ?? []).map((room) => [room.code, room.name]))
+  const compression = doc?.msel?.time_compression ?? 1
+  const brings = (['actors', 'threat_actors', 'tags', 'images', 'files'] as const).filter(
+    (key) => (data?.counts[key] ?? 0) > 0,
+  )
   return (
     <Modal titleId="scenario-view-title" onClose={onClose} size="lg">
       <div className="space-y-4">
@@ -705,10 +751,71 @@ export function ScenarioViewDialog({ url, onClose }: { url: string; onClose: () 
             {errorText(error, t('auth.common.genericError'))}
           </p>
         )}
-        {doc && (
-          <div className="max-h-[65vh] space-y-4 overflow-y-auto pr-1">
-            {doc.exercise.description && <p className={mutedClass}>{doc.exercise.description}</p>}
-            {doc.msel?.summary && <p className="text-sm text-pretty">{doc.msel.summary}</p>}
+        {doc && data && (
+          <div className="max-h-[65vh] space-y-5 overflow-y-auto pr-1">
+            <dl className="grid grid-cols-2 gap-x-6 gap-y-3 rounded-sm border border-panel-line p-4 sm:grid-cols-3">
+              {facets.duration_minutes !== null && (
+                <Fact label={t('templates.scenarios.view.duration')}>
+                  {compression > 1
+                    ? t('templates.scenarios.view.durationCompressed', {
+                        minutes: facets.duration_minutes,
+                        compression,
+                      })
+                    : t('templates.scenarios.view.durationValue', {
+                        minutes: facets.duration_minutes,
+                      })}
+                </Fact>
+              )}
+              {facets.levels.length > 0 && (
+                <Fact label={t('templates.scenarios.view.audience')}>
+                  <ScenarioAudience facets={facets} />
+                </Fact>
+              )}
+              {facets.regulatory_frameworks.length > 0 && (
+                <Fact label={t('templates.scenarios.view.frameworks')}>
+                  {facets.regulatory_frameworks
+                    .map((framework) => frameworkLabel(regulations, framework, spanish))
+                    .join(' · ')}
+                </Fact>
+              )}
+              <Fact label={t('templates.scenarios.view.format')}>
+                <ScenarioFormatMarks facets={facets} />
+              </Fact>
+              {facets.tags.length > 0 && (
+                <Fact label={t('templates.scenarios.counts.tags')}>
+                  <span className="flex flex-wrap gap-1">
+                    {facets.tags.map((tag) => (
+                      <TagChip
+                        key={tag.id ?? tag.name}
+                        name={tag.name}
+                        color={tag.color}
+                        customHex={tag.custom_hex}
+                      />
+                    ))}
+                  </span>
+                </Fact>
+              )}
+              {facets.capabilities.length > 0 && (
+                <div className="col-span-full min-w-0">
+                  <dt className={factLabelClass}>{t('templates.scenarios.view.capabilities')}</dt>
+                  <dd className="mt-0.5 text-sm">
+                    {facets.capabilities
+                      .map((capability) => t(`creator.needs.capabilities.${capability}`))
+                      .join(' · ')}
+                  </dd>
+                </div>
+              )}
+            </dl>
+
+            <section className="space-y-2">
+              <h3 className={headingClass}>{t('templates.scenarios.view.story')}</h3>
+              {doc.exercise.description && (
+                <p className="text-sm text-pretty">{doc.exercise.description}</p>
+              )}
+              {doc.msel?.summary && <p className={mutedClass}>{doc.msel.summary}</p>}
+              <p className={mutedClass}>{t('templates.scenarios.view.setting')}</p>
+            </section>
+
             {doc.needs.objectives.length > 0 && (
               <section>
                 <h3 className={headingClass}>{t('templates.scenarios.counts.objectives')}</h3>
@@ -732,26 +839,97 @@ export function ScenarioViewDialog({ url, onClose }: { url: string; onClose: () 
                 <ul className="mt-1 space-y-1 text-sm">
                   {doc.msel?.injects
                     .filter((inject) => inject.phase_code === phase.code)
-                    .map((inject) => (
-                      <li key={inject.code}>
-                        <CodeRef code={inject.code} title={inject.title} />
-                        {inject.kind === 'contingent' && (
-                          <span className="text-paper-ink/60 dark:text-fg-faint">
-                            {' · '}
-                            {t('templates.scenarios.contingent')}
-                          </span>
-                        )}
-                      </li>
-                    ))}
+                    .map((inject) => {
+                      const notes = [
+                        inject.format === 'poll' && t('templates.scenarios.view.poll'),
+                        inject.format === 'discussion' && t('templates.scenarios.view.discussion'),
+                        inject.kind === 'contingent' && t('templates.scenarios.contingent'),
+                        (inject.room_codes?.length ?? 0) > 0 &&
+                          t('templates.scenarios.view.inRooms', {
+                            rooms: inject
+                              .room_codes!.map((code) => rooms.get(code) ?? code)
+                              .join(', '),
+                          }),
+                      ].filter(Boolean)
+                      return (
+                        <li key={inject.code}>
+                          <CodeRef code={inject.code} title={inject.title} />
+                          {notes.length > 0 && (
+                            <span className="text-paper-ink/60 dark:text-fg-faint">
+                              {' · '}
+                              {notes.join(' · ')}
+                            </span>
+                          )}
+                        </li>
+                      )
+                    })}
                 </ul>
               </section>
             ))}
+
+            <section className="space-y-2">
+              <h3 className={headingClass}>{t('templates.scenarios.view.holds')}</h3>
+              <dl className="grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-3">
+                {brings.map((key) => (
+                  <Fact key={key} label={t(`templates.scenarios.counts.${key}`)}>
+                    <span className="tabular-nums">{data.counts[key]}</span>
+                  </Fact>
+                ))}
+              </dl>
+              {doc.cast.length > 0 && (
+                <p className="text-sm">
+                  <span className={factLabelClass}>{t('templates.scenarios.view.cast')}: </span>
+                  {doc.cast.map((actor) => actor.name).join(' · ')}
+                </p>
+              )}
+              {(doc.msel?.threat_actors?.length ?? 0) > 0 && (
+                <p className="text-sm">
+                  <span className={factLabelClass}>
+                    {t('templates.scenarios.view.threatActors')}:{' '}
+                  </span>
+                  {doc.msel!.threat_actors!.map((actor) => actor.name).join(' · ')}
+                </p>
+              )}
+              {rooms.size > 0 && (
+                <p className="text-sm">
+                  <span className={factLabelClass}>{t('templates.scenarios.view.rooms')}: </span>
+                  {[...rooms.values()].join(' · ')}
+                </p>
+              )}
+              {facets.placeholders > 0 && (
+                <p className={mutedClass}>
+                  {t('templates.scenarios.view.placeholders', { count: facets.placeholders })}
+                </p>
+              )}
+              <p className={mutedClass}>{t('templates.scenarios.view.pieces')}</p>
+            </section>
           </div>
         )}
-        <div className="flex justify-end">
+        <div className="flex flex-wrap justify-end gap-2">
           <button type="button" onClick={onClose} className={btnSecondary}>
             {t('templates.scenarios.close')}
           </button>
+          {data &&
+            onCopy &&
+            copyLanguages?.map((language) => (
+              <button
+                key={language}
+                type="button"
+                onClick={() => onCopy(language)}
+                className={onUse ? btnSecondary : btnPrimary}
+              >
+                {copyLanguages.length > 1
+                  ? t('templates.scenarios.view.copyToOrganizationIn', {
+                      language: t(`templates.scenarios.languages.${language}`),
+                    })
+                  : t('templates.scenarios.view.copyToOrganization')}
+              </button>
+            ))}
+          {data && onUse && (
+            <button type="button" onClick={onUse} className={btnPrimary}>
+              {t('templates.scenarios.view.useInNewExercise')}
+            </button>
+          )}
         </div>
       </div>
     </Modal>

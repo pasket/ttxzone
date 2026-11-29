@@ -535,6 +535,35 @@ class ScenarioCounts(BaseModel):
     files: int = 0
 
 
+class ScenarioFacetTag(BaseModel):
+    """A tag the scenario carries. `id` and `group` are set for a TTX-Zone
+    tag (its catalog id and group), so a library can filter by theme."""
+
+    id: str | None = None
+    group: str | None = None
+    name: str
+    color: TagColor
+    custom_hex: str | None = None
+
+
+class ScenarioFacets(BaseModel):
+    """What tells one scenario from another in a list, read from its
+    document: how long it runs, who it is for, what it exercises and which
+    session formats it uses."""
+
+    duration_minutes: int | None = None
+    levels: list[ExerciseLevel] = Field(default_factory=list)
+    capabilities: list[Capability] = Field(default_factory=list)
+    regulatory_frameworks: list[str] = Field(default_factory=list)
+    tags: list[ScenarioFacetTag] = Field(default_factory=list)
+    polls: int = 0
+    discussions: int = 0
+    contingent: int = 0
+    rooms: int = 0
+    meters: int = 0
+    placeholders: int = 0
+
+
 # How many of a placeholder's uses a report quotes (`count` has them all).
 MAX_VARIABLE_USES = 5
 
@@ -635,6 +664,7 @@ class ScenarioSummary(BaseModel):
     format_version: int
     attack_version: str | None = None
     counts: ScenarioCounts
+    facets: ScenarioFacets = Field(default_factory=ScenarioFacets)
     origin: ActorOrigin | None = None
     origin_id: str | None = None
     origin_name: str | None = None

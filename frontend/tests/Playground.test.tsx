@@ -89,7 +89,7 @@ describe('Playground', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'Pause for a real incident: APPLE' }))
     const submit = screen.getByRole('button', { name: 'Pause the exercise' })
-    const field = screen.getByLabelText('Type «APPLE» to confirm')
+    const field = screen.getByLabelText('Type “APPLE” to confirm')
     fireEvent.change(field, { target: { value: 'appl' } })
     expect(submit).toBeDisabled()
     fireEvent.change(field, { target: { value: ' apple ' } })
@@ -1008,7 +1008,7 @@ describe('Control center', () => {
     // The control word confirms it, any case.
     const restart = within(dialog).getByRole('button', { name: 'Restart' })
     expect(restart).toBeDisabled()
-    fireEvent.change(within(dialog).getByLabelText('Type «restart» to confirm'), {
+    fireEvent.change(within(dialog).getByLabelText('Type “restart” to confirm'), {
       target: { value: 'Restart' },
     })
     fireEvent.click(restart)

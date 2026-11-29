@@ -10,6 +10,7 @@ an exercise came from disables it instead (library_usage_service)."""
 import logging
 import uuid
 from datetime import UTC, datetime
+from functools import lru_cache
 from typing import cast
 
 from fastapi import UploadFile
@@ -24,6 +25,7 @@ from app.schemas.scenario import (
     ScenarioCheck,
     ScenarioCounts,
     ScenarioDocument,
+    ScenarioFacets,
     ScenarioRead,
     ScenarioSummary,
 )
@@ -35,7 +37,13 @@ from app.services.scenario_document import (
     scenario_issue,
     validate_data,
 )
-from app.services.scenario_service import apply_document, check_document, counts, export_ttx
+from app.services.scenario_service import (
+    apply_document,
+    check_document,
+    counts,
+    export_ttx,
+    facets,
+)
 from app.services.ttx_service import create_ttx
 
 logger = logging.getLogger(__name__)
@@ -83,6 +91,13 @@ def _attack_version(doc: ScenarioDocument) -> str | None:
     return doc.msel.attack_version if doc.msel else None
 
 
+@lru_cache
+def _system_facets(scenario_id: str, language: str) -> ScenarioFacets:
+    # The catalog never changes while the process runs, and reading the
+    # placeholders scans every text of the document.
+    return facets(scenario_catalog()[scenario_id].documents[language])
+
+
 def system_summary(scenario: SystemScenario, locale: str) -> ScenarioSummary:
     doc = scenario.document(locale)
     return ScenarioSummary(
@@ -94,6 +109,7 @@ def system_summary(scenario: SystemScenario, locale: str) -> ScenarioSummary:
         format_version=doc.format_version,
         attack_version=_attack_version(doc),
         counts=counts(doc),
+        facets=_system_facets(scenario.id, doc.language),
     )
 
 
@@ -120,6 +136,7 @@ def organization_summary(row: OrganizationScenario, usage_count: int = 0) -> Sce
         format_version=row.format_version,
         attack_version=row.attack_version,
         counts=ScenarioCounts.model_validate(row.counts),
+        facets=ScenarioFacets.model_validate(row.facets or {}),
         origin=row.origin,
         origin_id=row.origin_id,
         origin_name=row.origin_name,
@@ -136,13 +153,23 @@ def organization_document(row: OrganizationScenario) -> ScenarioDocument:
 
 
 def list_scenarios(session: Session, organization_id: uuid.UUID) -> list[OrganizationScenario]:
-    return list(
+    rows = list(
         session.exec(
             select(OrganizationScenario)
             .where(OrganizationScenario.organization_id == organization_id)
             .order_by(OrganizationScenario.name)
         )
     )
+    # A row stored before `facets` existed gets them once, from its document.
+    stale = [row for row in rows if not row.facets]
+    for row in stale:
+        row.facets = facets(organization_document(row)).model_dump(mode="json")
+        session.add(row)
+    if stale:
+        session.commit()
+        for row in stale:
+            session.refresh(row)
+    return rows
 
 
 def get_scenario(
@@ -174,6 +201,7 @@ def store(
         attack_version=_attack_version(doc),
         document=doc.model_dump(mode="json"),
         counts=counts(doc).model_dump(),
+        facets=facets(doc).model_dump(mode="json"),
         origin=level,
         origin_id=origin_id,
         origin_name=origin_name,

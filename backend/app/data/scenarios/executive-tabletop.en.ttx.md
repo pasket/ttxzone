@@ -10,7 +10,7 @@ attack_version: "20.1"
 
 # Executive tabletop: trusted access
 
-This is an executive tabletop exercise. It simulates a high-impact cyber crisis that hits a global company in the different countries and environments at the same time. The scenario starts with the compromise of an IT supplier, escalates into a large-scale data leak, and ends with a ransomware attack that disrupts both corporate and operational (OT) environments, with a mix of nation-state and cybercriminal threat actors. The exercise does not test technical containment. Its purpose is to train senior leadership to govern a cross-border crisis under uncertainty. That means making critical decisions under pressure, clarifying roles, authority and escalation paths, testing coordination between countries and business areas, managing regulators, shareholders, the media and customers, and exposing gaps in crisis governance. The key message for the Board is simple: a cyber incident is no longer an IT problem. It is a governance problem.
+A high-impact cyber crisis hits a global company in the different countries and environments at the same time. The scenario starts with the compromise of an IT supplier, escalates into a large-scale data leak, and ends with a ransomware attack that disrupts both corporate and operational (OT) environments, with a mix of nation-state and cybercriminal threat actors. The exercise does not test technical containment. Its purpose is to train senior leadership to govern a cross-border crisis under uncertainty. That means making critical decisions under pressure, clarifying roles, authority and escalation paths, testing coordination between countries and business areas, managing regulators, shareholders, the media and customers, and exposing gaps in crisis governance. The key message for the Board is simple: a cyber incident is no longer an IT problem. It is a governance problem.
 
 > TTX-Zone exercise template. Import it from Library → Exercise templates. The readable part below is generated on export; only the data block at the end is imported.
 
@@ -133,7 +133,7 @@ Tuesday 5 May, 14:00. The crisis response phase is over and recovery is underway
   "exported_at": "2026-10-12T00:00:00Z",
   "exercise": {
     "name": "Executive tabletop: trusted access",
-    "description": "This is an executive tabletop exercise. It simulates a high-impact cyber crisis that hits a global company in the different countries and environments at the same time. The scenario starts with the compromise of an IT supplier, escalates into a large-scale data leak, and ends with a ransomware attack that disrupts both corporate and operational (OT) environments, with a mix of nation-state and cybercriminal threat actors. The exercise does not test technical containment. Its purpose is to train senior leadership to govern a cross-border crisis under uncertainty. That means making critical decisions under pressure, clarifying roles, authority and escalation paths, testing coordination between countries and business areas, managing regulators, shareholders, the media and customers, and exposing gaps in crisis governance. The key message for the Board is simple: a cyber incident is no longer an IT problem. It is a governance problem."
+    "description": "A high-impact cyber crisis hits a global company in the different countries and environments at the same time. The scenario starts with the compromise of an IT supplier, escalates into a large-scale data leak, and ends with a ransomware attack that disrupts both corporate and operational (OT) environments, with a mix of nation-state and cybercriminal threat actors. The exercise does not test technical containment. Its purpose is to train senior leadership to govern a cross-border crisis under uncertainty. That means making critical decisions under pressure, clarifying roles, authority and escalation paths, testing coordination between countries and business areas, managing regulators, shareholders, the media and customers, and exposing gaps in crisis governance. The key message for the Board is simple: a cyber incident is no longer an IT problem. It is a governance problem."
   },
   "needs": {
     "tlp": "amber",
@@ -1965,7 +1965,89 @@ Tuesday 5 May, 14:00. The crisis response phase is over and recovery is underway
     }
   ],
   "next_actor_number": 14,
-  "tags": [],
+  "tags": [
+    {
+      "origin": "system",
+      "origin_id": "supply-chain",
+      "origin_name": "Supply chain",
+      "name": "Supply chain",
+      "color": "rose",
+      "custom_hex": null,
+      "applied": true
+    },
+    {
+      "origin": "system",
+      "origin_id": "data-breach",
+      "origin_name": "Data breach",
+      "name": "Data breach",
+      "color": "rose",
+      "custom_hex": null,
+      "applied": true
+    },
+    {
+      "origin": "system",
+      "origin_id": "ransomware",
+      "origin_name": "Ransomware",
+      "name": "Ransomware",
+      "color": "rose",
+      "custom_hex": null,
+      "applied": true
+    },
+    {
+      "origin": "system",
+      "origin_id": "ot-ics",
+      "origin_name": "OT / ICS",
+      "name": "OT / ICS",
+      "color": "rose",
+      "custom_hex": null,
+      "applied": true
+    },
+    {
+      "origin": "system",
+      "origin_id": "executive",
+      "origin_name": "Executive",
+      "name": "Executive",
+      "color": "indigo",
+      "custom_hex": null,
+      "applied": true
+    },
+    {
+      "origin": "system",
+      "origin_id": "crisis-committee",
+      "origin_name": "Crisis committee",
+      "name": "Crisis committee",
+      "color": "indigo",
+      "custom_hex": null,
+      "applied": true
+    },
+    {
+      "origin": "system",
+      "origin_id": "nis2",
+      "origin_name": "NIS2",
+      "name": "NIS2",
+      "color": "slate",
+      "custom_hex": null,
+      "applied": true
+    },
+    {
+      "origin": "system",
+      "origin_id": "gdpr",
+      "origin_name": "GDPR",
+      "name": "GDPR",
+      "color": "slate",
+      "custom_hex": null,
+      "applied": true
+    },
+    {
+      "origin": "system",
+      "origin_id": "nccs",
+      "origin_name": "NCCS",
+      "name": "NCCS",
+      "color": "slate",
+      "custom_hex": null,
+      "applied": true
+    }
+  ],
   "images": [],
   "uses_rooms": false,
   "rooms": [],

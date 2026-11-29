@@ -362,7 +362,7 @@ describe('InjectLibrary', () => {
 
     expect(await screen.findByText('INJ-01')).toBeInTheDocument()
     expect(screen.getByRole('cell', { name: 'PH-01 Detection' })).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'Edit SOC alert in the MSEL' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'Edit “SOC alert” in the MSEL' })).toHaveAttribute(
       'href',
       '/creator/ttx-1/msel?tab=injects&inject=inj-1',
     )

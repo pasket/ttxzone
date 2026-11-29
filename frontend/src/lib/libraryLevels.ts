@@ -46,18 +46,24 @@ export function libraryPermissions(
       }
 }
 
-/** What the Library holds, in tab order (tags last: they label the
- * rest); each kind has its own path under `library/` (the first none).
- * `scenarios` is shown as "Exercise templates" (a whole exercise to
- * reuse): in the UI "scenario" is only the exercise's story. The kind,
- * its URL, the API and the `.ttx.md` format keep the old name. */
+/** What the Library holds, in tab order: exercise templates first (whole
+ * exercises, the most complete thing to reuse), then the pieces an
+ * exercise is built from, tags last (they label the rest). The first kind
+ * is the Library's own page (`library`); every kind also has its path
+ * under `library/`.
+ * `scenarios` is shown as "Exercise templates": in the UI "scenario" is
+ * only the exercise's story. The kind, its URL, the API and the `.ttx.md`
+ * format keep the old name. */
 export type LibraryKind = 'actors' | 'threats' | 'injects' | 'tags' | 'scenarios'
-export const LIBRARY_KINDS: LibraryKind[] = ['actors', 'threats', 'injects', 'scenarios', 'tags']
+export const LIBRARY_KINDS: LibraryKind[] = ['scenarios', 'injects', 'actors', 'threats', 'tags']
+
+/** The kind the Library opens on. */
+export const LIBRARY_HOME_KIND = LIBRARY_KINDS[0]
 
 /** The Library's sub-pages, each a route of its own under `library/` (the
- * first kind, actors, lives at the root). Derived, so a new kind gets its
- * route. */
-export const LIBRARY_SUB_KINDS = LIBRARY_KINDS.slice(1)
+ * home kind's too, so an older link to it keeps working). Derived, so a
+ * new kind gets its route. */
+export const LIBRARY_SUB_KINDS = LIBRARY_KINDS
 
 /** A library table's empty or status row. */
 export const libraryEmptyClass =

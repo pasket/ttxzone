@@ -36,7 +36,7 @@ Grouped by theme. Section numbers are stable references (other documents cite th
 - Applying a scenario to an exercise that has been played: refused (`SCENARIO_EXERCISE_PLAYED`), since each run's snapshots hang off the MSEL and session plan rows the copy deletes. Allowing it means snapshots owned by the exercise (a migration) so archived runs keep the design they ran.
 
 ### 7. Scenarios and library content (Later)
-- More TTX-Zone scenarios; converting a scenario whose ATT&CK release this build doesn't ship (refused); the session plan's content in a scenario (left out of the format); a community exchange beyond files.
+- More TTX-Zone scenarios — the catalog has none at the operational or technical level (a SOC or incident response team), none short (60 to 90 minutes) and only one under DORA; converting a scenario whose ATT&CK release this build doesn't ship (refused); the session plan's content in a scenario (left out of the format); a community exchange beyond files.
 - Keeping the reference data current: each new MITRE ATT&CK release imported (`scripts/import_attack.py`, then the TTX-Zone inject catalog, knowledge base and scenarios reviewed against it; `docs/architecture/attack.md`; shipped today: v19.2 and v20.1), and the other code-level references re-checked against their sources (the regulatory requirements in `regulatory_catalog.py` against the current consolidated texts).
 - Organization-level objective and risk libraries.
 - Phase-structure sets generalizing the four suggested phases (e.g. a short 2-hour session, a multi-day scenario with long time jumps).

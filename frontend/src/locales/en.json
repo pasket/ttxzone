@@ -357,7 +357,7 @@
         "search": "Search actors",
         "searchPlaceholder": "CSIRT, press, insurer…",
         "add": "Add",
-        "addLabel": "Add {{name}} to this exercise",
+        "addLabel": "Add “{{name}}” to this exercise",
         "added": "Added",
         "noResults": "No actor matches “{{query}}”.",
         "close": "Done"
@@ -370,7 +370,7 @@
       "count_one": "{{count}} actor",
       "count_other": "{{count}} actors",
       "viewLabel": "View {{name}}",
-      "saveToOrganizationLabel": "Save {{name}} to the organization's library",
+      "saveToOrganizationLabel": "Save “{{name}}” to the organization's library",
       "savedToOrganization": "{{name}} saved to the organization's library"
     },
     "threats": {
@@ -428,8 +428,8 @@
       "exerciseEmpty": "This exercise’s scenario has no threat actors yet.",
       "openScenario": "Go to the scenario",
       "addedToExercise": "{{name}} added to this exercise’s scenario",
-      "editInScenario": "Edit {{name}} in the MSEL",
-      "removeFromExercise": "Remove {{name}} from the scenario",
+      "editInScenario": "Edit “{{name}}” in the MSEL",
+      "removeFromExercise": "Remove “{{name}}” from the scenario",
       "removeWarning": "It leaves this exercise’s scenario; its injects keep their techniques, attributed to no one until you choose another actor.",
       "filters": {
         "label": "Filter threat actors",
@@ -445,7 +445,7 @@
       "exercised": "exercised by an inject",
       "notModified": "Not modified since it was copied.",
       "lastModified": "Last modified {{date}}.",
-      "saveToOrganizationLabel": "Save {{name}} to the organization's library",
+      "saveToOrganizationLabel": "Save “{{name}}” to the organization's library",
       "savedToOrganization": "{{name}} saved to the organization's library"
     },
     "injects": {
@@ -546,7 +546,7 @@
       "copiedToExercise": "“{{name}}” added to the MSEL as {{code}}",
       "editLabel": "Edit {{name}}",
       "editTitle": "Edit “{{name}}”",
-      "editInMsel": "Edit {{name}} in the MSEL",
+      "editInMsel": "Edit “{{name}}” in the MSEL",
       "deleteLabel": "Delete {{name}}",
       "deleteTitle": "Delete “{{name}}”?",
       "deleteOrganizationWarning": "It leaves your organization’s library. Exercises that already use it keep their copy.",
@@ -644,7 +644,7 @@
         "files_one": "{{count}} file",
         "files_other": "{{count}} files"
       },
-      "saveToOrganizationLabel": "Save {{name}} to the organization's library",
+      "saveToOrganizationLabel": "Save “{{name}}” to the organization's library",
       "savedToOrganization": "{{name}} saved to the organization's library"
     },
     "tags": {
@@ -733,7 +733,7 @@
     },
     "scenarios": {
       "title": "Exercise templates",
-      "intro": "Whole exercises ready to reuse: the definition, needs analysis and MSEL, with the exercise’s own actors, threat actors, injects and tags. People, approvals and dates are never copied: fill them in after copying. Share them with other teams as a .ttx.md file.",
+      "intro": "Whole exercises ready to adapt: the needs analysis, the objectives and the MSEL, with their simulated actors, threat actors, injects and tags. The quickest way to start: pick one by what you want to exercise and who plays — its setting (a hospital, a plant, a town hall) is an example to change. People, approvals and dates are never copied: fill them in after copying. Share them with other teams as a .ttx.md file.",
       "count_one": "{{count}} template",
       "count_other": "{{count}} templates",
       "systemDescription": "TTX-Zone’s own exercise templates. Read-only: copy one to adapt it.",
@@ -745,11 +745,25 @@
       "organizationForbidden": "Only your organization’s Exercise Program Managers and Exercise Planners can see its exercise templates.",
       "filters": {
         "label": "Filter templates",
-        "searchPlaceholder": "Name or description…"
+        "searchPlaceholder": "Name, description or tag…",
+        "theme": "About",
+        "allThemes": "Any threat",
+        "capability": "Capability exercised",
+        "allCapabilities": "Any capability",
+        "level": "Audience",
+        "allLevels": "Any level",
+        "framework": "Framework",
+        "allFrameworks": "Any framework",
+        "format": "Format",
+        "allFormats": "Any format"
       },
       "columns": {
         "scenario": "Template",
-        "availableIn": "Available in"
+        "availableIn": "Available in",
+        "duration": "Duration",
+        "audience": "Audience",
+        "theme": "About",
+        "format": "Format"
       },
       "languages": {
         "en": "English",
@@ -837,8 +851,6 @@
       "playedNote": "It can’t be replaced: its sessions keep the design they ran. Use a new exercise.",
       "fromLibrary": "To use a library template, pick it in",
       "fromLibraryOr": "or",
-      "toNewExercise": "To a new exercise",
-      "replaceExercise": "Replace this exercise…",
       "newExerciseTitle": "New exercise from {{name}}",
       "newExerciseFileTitle": "New exercise from a file",
       "newExerciseIntro": "Choose a .ttx.md file. It’s checked first; none of your exercises changes.",
@@ -855,7 +867,58 @@
         "later": "Nothing here is final. Anything left blank stays as {placeholder}, and Creator → MSEL → Review lists them to fill in together later. Every text of the exercise can be edited after it’s created.",
         "used_one": "used once",
         "used_other": "used {{count}} times"
-      }
+      },
+      "formats": {
+        "basic": "Basic",
+        "polls_one": "{{count}} poll",
+        "polls_other": "{{count}} polls",
+        "rooms_one": "{{count}} room",
+        "rooms_other": "{{count}} rooms",
+        "meters_one": "{{count}} impact meter",
+        "meters_other": "{{count}} impact meters",
+        "contingent_one": "{{count}} contingent",
+        "contingent_other": "{{count}} contingent",
+        "discussions_one": "{{count}} discussion",
+        "discussions_other": "{{count}} discussions"
+      },
+      "formatOptions": {
+        "basic": "Basic: no polls, rooms or meters",
+        "polls": "With polls",
+        "rooms": "In several rooms",
+        "meters": "With impact meters",
+        "contingent": "With contingent injects",
+        "discussions": "With discussions"
+      },
+      "minutes_one": "{{count}} min",
+      "minutes_other": "{{count}} min",
+      "useLabel": "Use “{{name}}” in a new exercise",
+      "view": {
+        "duration": "Duration",
+        "durationValue": "{{minutes}} min of session",
+        "durationCompressed": "{{minutes}} min of session · scenario time ×{{compression}}",
+        "audience": "Audience",
+        "frameworks": "Frameworks",
+        "capabilities": "Capabilities exercised",
+        "theme": "About",
+        "format": "Format",
+        "holds": "What it brings",
+        "story": "The story",
+        "setting": "The setting is an example: the organization, its sector and the names are there to be changed.",
+        "cast": "Simulated actors",
+        "threatActors": "Threat actors",
+        "rooms": "Rooms",
+        "placeholders_one": "It asks for {{count}} value when you copy it (names, places, figures); what you leave blank can be filled in later.",
+        "placeholders_other": "It asks for {{count}} values when you copy it (names, places, figures); what you leave blank can be filled in later.",
+        "poll": "poll",
+        "discussion": "discussion",
+        "inRooms": "rooms: {{rooms}}",
+        "useInNewExercise": "Use in a new exercise",
+        "copyToOrganization": "Copy to my organization",
+        "copyToOrganizationIn": "Copy to my organization · {{language}}",
+        "pieces": "Once copied, its injects, simulated actors, threat actors and tags belong to the exercise: change them there, or reuse them one by one from Library → This exercise."
+      },
+      "replaceLabel": "Replace “{{exercise}}” with “{{name}}”…",
+      "replaceLabelUnnamed": "Replace this exercise with “{{name}}”…"
     },
     "variables": {
       "suggestedHint": "The template suggests values that fit its story.",
@@ -876,7 +939,8 @@
       "groupOrganization": "My organization",
       "summary": "{{objectives}} objectives · {{phases}} phases · {{injects}} injects",
       "use": "Use",
-      "useLabel": "Use {{name}}"
+      "useLabel": "Use {{name}}",
+      "view": "View"
     }
   },
   "creator": {
@@ -1089,9 +1153,11 @@
       "tagsHint": "Tick the tags this exercise carries. They are this exercise’s own tags: copy them from TTX-Zone or your organization, or create them, in the Library.",
       "noTagsYet": "This exercise has no tags yet.",
       "fromTemplate": {
-        "intro": "Or start from an exercise template:",
+        "title": "Start from an exercise template",
+        "description": "A whole exercise to adapt instead of an empty one: needs analysis, objectives, MSEL, simulated actors and injects. Choose by what you want to exercise and who plays; the setting of each story is an example to change.",
         "choose": "Choose from the library",
-        "import": "Import a .ttx.md file"
+        "import": "Import a .ttx.md file",
+        "scratch": "Or start from scratch"
       }
     },
     "dashboard": {
@@ -1768,7 +1834,7 @@
     "planningTeam": {
       "title": "Planning and control team",
       "youSuffix": "(you)",
-      "removeConfirmLabel": "Type {{name}} to confirm",
+      "removeConfirmLabel": "Type “{{name}}” to confirm",
       "leadBadge": "Lead Planner",
       "leadDescription": "The Lead Planner coordinates the team and owns the calendar and the deliverables.",
       "makeLeadLabel": "Make {{name}} the Lead Planner",
@@ -2525,11 +2591,11 @@
         "fromLibrary": "Add from the library",
         "newUnknown": "New unknown actor",
         "pickerTitle": "Add threat actors from the library",
-        "addLabel": "Add {{name}} to the scenario",
+        "addLabel": "Add “{{name}}” to the scenario",
         "empty": "No threat actors: fine if the scenario doesn’t need one. Without one, injects can only be noise or have no ATT&CK.",
         "unknown": "Unknown actor",
         "editLabel": "Edit {{name}}",
-        "removeLabel": "Remove {{name}} from the scenario",
+        "removeLabel": "Remove “{{name}}” from the scenario",
         "groupNotInRelease": "{{group}} isn’t a group of ATT&CK v{{version}} yet: added as an unknown actor, with its name. Update the MSEL’s ATT&CK release to keep it as a MITRE group.",
         "injects_one": "{{count}} inject",
         "injects_other": "{{count}} injects",
@@ -2840,8 +2906,8 @@
         "hint": "Evidence the players download with the inject: logs, packet captures, dumps, exports… Any type, up to 50 MB each. Stored exactly as uploaded and never opened by the platform: use defanged samples.",
         "add": "+ Add file",
         "description": "What it is",
-        "moveUp": "Move {{name}} up",
-        "moveDown": "Move {{name}} down",
+        "moveUp": "Move “{{name}}” up",
+        "moveDown": "Move “{{name}}” down",
         "remove": "Remove {{name}}",
         "full": "An inject can hand out up to {{max}} files.",
         "count_one": "{{count}} file",
@@ -3644,7 +3710,7 @@
         "removeTitle": "Remove Exercise Program Manager",
         "removeWarning": "{{name}} will lose admin access to {{organization}}. Their account stays active.",
         "removeSelfWarning": "You will lose admin access to {{organization}} as soon as you confirm.",
-        "removeConfirmLabel": "Type {{name}} to confirm",
+        "removeConfirmLabel": "Type “{{name}}” to confirm",
         "removeSubmit": "Remove Exercise Program Manager",
         "removedToast": "Exercise Program Manager removed"
       },
@@ -4312,7 +4378,7 @@
       "pressLabel": "Pause for a real incident: {{keyword}}",
       "title": "Pause for a real-world event",
       "body": "It pauses the exercise on every screen until the Controller resumes it. Use it only for a real incident.",
-      "confirm": "Type «{{keyword}}» to confirm",
+      "confirm": "Type “{{keyword}}” to confirm",
       "hint": "Capitals, accents and extra spaces don’t matter.",
       "submit": "Pause the exercise",
       "banner": "Paused · Real-world event",
@@ -4483,8 +4549,8 @@
         "split": "{{room}} in the room · {{main}} in the main room",
         "toMain": "→ Main room",
         "toRoom": "← Back to room",
-        "roomToMainLabel": "Bring the Players of {{name}} to the main room",
-        "roomBackLabel": "Send the Players of {{name}} back to their room",
+        "roomToMainLabel": "Bring the Players of “{{name}}” to the main room",
+        "roomBackLabel": "Send the Players of “{{name}}” back to their room",
         "playerToMainLabel": "Bring {{name}} to the main room",
         "playerBackLabel": "Send {{name}} back to their room",
         "whoIsWhere_one": "{{count}} Player: who is where",
@@ -4520,7 +4586,7 @@
         "deleteHint": "Its log, ratings, notes and feedback are deleted for good.",
         "deleteBlocked": "An after-action report was written from this run, so it can't be deleted.",
         "confirm": "Restart",
-        "typeToConfirm": "Type «{{word}}» to confirm"
+        "typeToConfirm": "Type “{{word}}” to confirm"
       }
     },
     "questions": "Questions for the table",
@@ -5093,7 +5159,7 @@
         "warning": "{{name}} won't be able to sign in on this platform, and their open sessions end now. Nothing is deleted: their roles, exercises, notes and ratings stay, and you can reactivate the account at any time.",
         "orphaned_one": "This organization is left without an active Exercise Program Manager. Name another one from Edit in Organizations:",
         "orphaned_other": "These organizations are left without an active Exercise Program Manager. Name another one for each from Edit in Organizations:",
-        "confirmLabel": "Type {{email}} to confirm",
+        "confirmLabel": "Type “{{email}}” to confirm",
         "submit": "Suspend account",
         "suspended": "{{email}} suspended"
       },
@@ -5102,7 +5168,7 @@
         "title": "Make instance administrator",
         "warning": "{{name}} will run this instance like you: its organizations, every account on it, its legal documents and its tenancy rule. They have to set up two-factor authentication before Instance administration opens for them.",
         "check": "Check it is the right person before you confirm:",
-        "confirmLabel": "Type {{email}} to confirm",
+        "confirmLabel": "Type “{{email}}” to confirm",
         "submit": "Make instance administrator",
         "granted": "{{email}} is now an instance administrator"
       },
@@ -5127,8 +5193,8 @@
         },
         "andMore_one": "and {{count}} more",
         "andMore_other": "and {{count}} more",
-        "confirmLabel_one": "Type {{count}} to confirm",
-        "confirmLabel_other": "Type {{count}} to confirm",
+        "confirmLabel_one": "Type “{{count}}” to confirm",
+        "confirmLabel_other": "Type “{{count}}” to confirm",
         "done": {
           "suspend_one": "{{count}} account suspended",
           "suspend_other": "{{count}} accounts suspended",
@@ -5231,7 +5297,7 @@
       "revoke": {
         "title": "Revoke instance administrator",
         "warning": "{{name}} will no longer reach Instance administration. Their roles in organizations stay as they are.",
-        "confirmLabel": "Type {{email}} to confirm",
+        "confirmLabel": "Type “{{email}}” to confirm",
         "submit": "Revoke",
         "revoked": "{{email}} is no longer an instance administrator"
       }

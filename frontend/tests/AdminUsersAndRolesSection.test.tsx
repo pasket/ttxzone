@@ -163,7 +163,7 @@ describe('AdminUsersAndRolesSection', () => {
     fireEvent.click(dialog.getByRole('checkbox', { name: /^Exercise Program Manager/ }))
     const save = dialog.getByRole('button', { name: 'Save' })
     expect(save).toBeDisabled()
-    fireEvent.change(dialog.getByLabelText('Type Grace Hopper to confirm'), {
+    fireEvent.change(dialog.getByLabelText('Type “Grace Hopper” to confirm'), {
       target: { value: 'Grace Hopper' },
     })
     expect(save).toBeEnabled()
@@ -202,7 +202,7 @@ describe('AdminUsersAndRolesSection', () => {
     const dialog = within(screen.getByRole('dialog'))
     expect(await dialog.findByText('TTX-2026-01')).toBeInTheDocument()
     expect(dialog.getByText('Drill')).toBeInTheDocument()
-    fireEvent.change(dialog.getByLabelText('Type Bea Watcher to confirm'), {
+    fireEvent.change(dialog.getByLabelText('Type “Bea Watcher” to confirm'), {
       target: { value: 'Bea Watcher' },
     })
     fireEvent.click(dialog.getByRole('button', { name: 'Disable access' }))
@@ -243,7 +243,7 @@ describe('AdminUsersAndRolesSection', () => {
     const dialog = within(screen.getByRole('dialog'))
     expect(await dialog.findByText(/access to Acme is already disabled/)).toBeInTheDocument()
     expect(dialog.queryByRole('button', { name: 'Disable access' })).not.toBeInTheDocument()
-    expect(dialog.queryByLabelText('Type Bea Watcher to confirm')).not.toBeInTheDocument()
+    expect(dialog.queryByLabelText('Type “Bea Watcher” to confirm')).not.toBeInTheDocument()
     fireEvent.click(dialog.getByRole('button', { name: 'Close' }))
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
   })

@@ -10,7 +10,7 @@ attack_version: "20.1"
 
 # Ejercicio ejecutivo: acceso de confianza
 
-Este es un ejercicio de mesa ejecutivo. Simula una crisis cibernética de alto impacto que golpea a una empresa global en distintos países y entornos a la vez. El escenario empieza con el compromiso de un proveedor de TI, escala a una fuga de datos a gran escala y termina con un ataque de ransomware que interrumpe tanto los entornos corporativos como los operacionales (OT), con una mezcla de actores de amenaza estatales y cibercriminales. El ejercicio no evalúa la contención técnica. Su propósito es entrenar a la alta dirección para gobernar una crisis transfronteriza bajo incertidumbre. Eso significa tomar decisiones críticas bajo presión, aclarar roles, autoridad y vías de escalado, probar la coordinación entre países y áreas de negocio, gestionar reguladores, accionistas, medios y clientes, y poner al descubierto las carencias del gobierno de crisis. El mensaje clave para el Consejo es sencillo: un incidente cibernético ya no es un problema de TI. Es un problema de gobierno.
+Una crisis cibernética de alto impacto golpea a una empresa global en distintos países y entornos a la vez. El escenario empieza con el compromiso de un proveedor de TI, escala a una fuga de datos a gran escala y termina con un ataque de ransomware que interrumpe tanto los entornos corporativos como los operacionales (OT), con una mezcla de actores de amenaza estatales y cibercriminales. El ejercicio no evalúa la contención técnica. Su propósito es entrenar a la alta dirección para gobernar una crisis transfronteriza bajo incertidumbre. Eso significa tomar decisiones críticas bajo presión, aclarar roles, autoridad y vías de escalado, probar la coordinación entre países y áreas de negocio, gestionar reguladores, accionistas, medios y clientes, y poner al descubierto las carencias del gobierno de crisis. El mensaje clave para el Consejo es sencillo: un incidente cibernético ya no es un problema de TI. Es un problema de gobierno.
 
 > Plantilla de ejercicio de TTX-Zone. Impórtala desde Biblioteca → Plantillas de ejercicio. La parte legible se genera al exportar; solo se importa el bloque de datos del final.
 
@@ -133,7 +133,7 @@ Martes 5 de mayo, 14:00. La fase de respuesta a la crisis ha terminado y la recu
   "exported_at": "2026-10-12T00:00:00Z",
   "exercise": {
     "name": "Ejercicio ejecutivo: acceso de confianza",
-    "description": "Este es un ejercicio de mesa ejecutivo. Simula una crisis cibernética de alto impacto que golpea a una empresa global en distintos países y entornos a la vez. El escenario empieza con el compromiso de un proveedor de TI, escala a una fuga de datos a gran escala y termina con un ataque de ransomware que interrumpe tanto los entornos corporativos como los operacionales (OT), con una mezcla de actores de amenaza estatales y cibercriminales. El ejercicio no evalúa la contención técnica. Su propósito es entrenar a la alta dirección para gobernar una crisis transfronteriza bajo incertidumbre. Eso significa tomar decisiones críticas bajo presión, aclarar roles, autoridad y vías de escalado, probar la coordinación entre países y áreas de negocio, gestionar reguladores, accionistas, medios y clientes, y poner al descubierto las carencias del gobierno de crisis. El mensaje clave para el Consejo es sencillo: un incidente cibernético ya no es un problema de TI. Es un problema de gobierno."
+    "description": "Una crisis cibernética de alto impacto golpea a una empresa global en distintos países y entornos a la vez. El escenario empieza con el compromiso de un proveedor de TI, escala a una fuga de datos a gran escala y termina con un ataque de ransomware que interrumpe tanto los entornos corporativos como los operacionales (OT), con una mezcla de actores de amenaza estatales y cibercriminales. El ejercicio no evalúa la contención técnica. Su propósito es entrenar a la alta dirección para gobernar una crisis transfronteriza bajo incertidumbre. Eso significa tomar decisiones críticas bajo presión, aclarar roles, autoridad y vías de escalado, probar la coordinación entre países y áreas de negocio, gestionar reguladores, accionistas, medios y clientes, y poner al descubierto las carencias del gobierno de crisis. El mensaje clave para el Consejo es sencillo: un incidente cibernético ya no es un problema de TI. Es un problema de gobierno."
   },
   "needs": {
     "tlp": "amber",
@@ -1965,7 +1965,89 @@ Martes 5 de mayo, 14:00. La fase de respuesta a la crisis ha terminado y la recu
     }
   ],
   "next_actor_number": 14,
-  "tags": [],
+  "tags": [
+    {
+      "origin": "system",
+      "origin_id": "supply-chain",
+      "origin_name": "Cadena de suministro",
+      "name": "Cadena de suministro",
+      "color": "rose",
+      "custom_hex": null,
+      "applied": true
+    },
+    {
+      "origin": "system",
+      "origin_id": "data-breach",
+      "origin_name": "Fuga de datos",
+      "name": "Fuga de datos",
+      "color": "rose",
+      "custom_hex": null,
+      "applied": true
+    },
+    {
+      "origin": "system",
+      "origin_id": "ransomware",
+      "origin_name": "Ransomware",
+      "name": "Ransomware",
+      "color": "rose",
+      "custom_hex": null,
+      "applied": true
+    },
+    {
+      "origin": "system",
+      "origin_id": "ot-ics",
+      "origin_name": "OT / ICS",
+      "name": "OT / ICS",
+      "color": "rose",
+      "custom_hex": null,
+      "applied": true
+    },
+    {
+      "origin": "system",
+      "origin_id": "executive",
+      "origin_name": "Directivo",
+      "name": "Directivo",
+      "color": "indigo",
+      "custom_hex": null,
+      "applied": true
+    },
+    {
+      "origin": "system",
+      "origin_id": "crisis-committee",
+      "origin_name": "Comité de crisis",
+      "name": "Comité de crisis",
+      "color": "indigo",
+      "custom_hex": null,
+      "applied": true
+    },
+    {
+      "origin": "system",
+      "origin_id": "nis2",
+      "origin_name": "NIS2",
+      "name": "NIS2",
+      "color": "slate",
+      "custom_hex": null,
+      "applied": true
+    },
+    {
+      "origin": "system",
+      "origin_id": "gdpr",
+      "origin_name": "RGPD",
+      "name": "RGPD",
+      "color": "slate",
+      "custom_hex": null,
+      "applied": true
+    },
+    {
+      "origin": "system",
+      "origin_id": "nccs",
+      "origin_name": "NCCS",
+      "name": "NCCS",
+      "color": "slate",
+      "custom_hex": null,
+      "applied": true
+    }
+  ],
   "images": [],
   "uses_rooms": false,
   "rooms": [],

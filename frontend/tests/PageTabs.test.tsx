@@ -33,9 +33,14 @@ describe('Page tabs', () => {
     const tabs = within(screen.getByRole('navigation', { name: 'Library' }))
     expect(tabs.getAllByRole('link')).toHaveLength(5)
     expect(tabs.getByRole('link', { name: 'Injects' })).toHaveAttribute('aria-current', 'page')
-    expect(tabs.getByRole('link', { name: 'Simulated actors' })).toHaveAttribute(
+    // The Library's own page is its first kind, the exercise templates.
+    expect(tabs.getByRole('link', { name: 'Exercise templates' })).toHaveAttribute(
       'href',
       '/creator/ttx-1/library?q=phish',
+    )
+    expect(tabs.getByRole('link', { name: 'Simulated actors' })).toHaveAttribute(
+      'href',
+      '/creator/ttx-1/library/actors?q=phish',
     )
     expect(tabs.getByRole('link', { name: 'Tags' })).toHaveAttribute(
       'href',

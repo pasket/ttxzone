@@ -32,6 +32,9 @@ class OrganizationScenario(SQLModel, table=True):
     attack_version: str | None = Field(default=None, max_length=16)
     document: dict = Field(sa_column=Column(JSONB, nullable=False))
     counts: dict = Field(sa_column=Column(JSONB, nullable=False, server_default="{}"))
+    # What a list shows to choose by (`ScenarioFacets`), cached like `counts`;
+    # empty on a row stored before it existed, filled the next time it is listed.
+    facets: dict = Field(sa_column=Column(JSONB, nullable=False, server_default="{}"))
     origin: ActorOrigin | None = Field(default=None)
     origin_id: str | None = Field(default=None, max_length=64)
     origin_name: str | None = Field(default=None, max_length=255)

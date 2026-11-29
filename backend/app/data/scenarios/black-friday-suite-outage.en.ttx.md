@@ -2,13 +2,13 @@
 format: "ttx-zone.scenario"
 format_version: 9
 language: "en"
-title: "Black Friday eve: operations continuity when a critical third party goes down"
+title: "Black Friday eve: a critical provider goes down"
 exported_at: "2026-11-14T00:00:00+00:00"
 generator: "ttx-zone"
 attack_version: "20.1"
 ---
 
-# Black Friday eve: operations continuity when a critical third party goes down
+# Black Friday eve: a critical provider goes down
 
 On the eve of Black Friday, a global outage of the productivity suite provider leaves a fashion retailer without email, chat, calendars or shared files for more than a day. The web keeps selling. The committee, chaired by the business, decides what to launch, how to serve and support customers, and which alternatives it had ready or has to improvise.
 
@@ -162,7 +162,7 @@ Saturday, 10:00. The provider declares the service fully restored. The board wan
   "language": "en",
   "exported_at": "2026-11-14T00:00:00Z",
   "exercise": {
-    "name": "Black Friday eve: operations continuity when a critical third party goes down",
+    "name": "Black Friday eve: a critical provider goes down",
     "description": "On the eve of Black Friday, a global outage of the productivity suite provider leaves a fashion retailer without email, chat, calendars or shared files for more than a day. The web keeps selling. The committee, chaired by the business, decides what to launch, how to serve and support customers, and which alternatives it had ready or has to improvise."
   },
   "needs": {

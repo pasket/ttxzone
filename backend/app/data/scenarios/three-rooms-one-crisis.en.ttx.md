@@ -16,7 +16,7 @@ A poisoned open-source dependency in a regional citizen-services platform takes 
 
 ## Objectives
 
-- **OBJ-01** Essential services on paper
+- **OBJ-01** Each administration keeps its essential service
 - **OBJ-02** One shared picture
 - **OBJ-03** Notify on time, speak once
 
@@ -184,7 +184,7 @@ Thursday, 10:00. Two days later, residents' records appear online.
     "objectives": [
       {
         "code": "OBJ-01",
-        "title": "Essential services on paper",
+        "title": "Each administration keeps its essential service",
         "statement": "Each administration decides within 20 minutes how its essential service to residents continues without the platform, and names who is accountable.",
         "capability": "continuity_recovery",
         "need_codes": [

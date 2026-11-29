@@ -2,7 +2,12 @@ import { useTranslation } from 'react-i18next'
 import { useLocation } from 'react-router-dom'
 
 import { useAuth } from '../../hooks/useAuth'
-import { LIBRARY_KINDS, libraryPermissions, type LibraryKind } from '../../lib/libraryLevels'
+import {
+  LIBRARY_HOME_KIND,
+  LIBRARY_KINDS,
+  libraryPermissions,
+  type LibraryKind,
+} from '../../lib/libraryLevels'
 import { PageTabs } from '../common/PageTabs'
 import { SectionHeader } from '../common/SectionHeader'
 import { ActorLibrary } from './ActorLibrary'
@@ -11,14 +16,15 @@ import { ScenarioLibrary } from './ScenarioLibrary'
 import { TagLibrary } from './TagLibrary'
 import { ThreatActorLibrary } from './ThreatActorLibrary'
 
-/** Library -> Simulated actors / Threat actors / Injects / Scenarios / Tags: what the organization and
- * its exercises configure once and reuse. Creator (Exercise Planners, with
+/** Library -> Exercise templates / Injects / Simulated actors / Threat
+ * actors / Tags: what the organization and its exercises configure once
+ * and reuse. Creator (Exercise Planners, with
  * the exercise in context) and Admin (Program Managers, organization only).
  * Always the context bar's organization and exercise; tabs under the title
  * switch between the kinds (each its own URL). */
 export function LibrarySection({
   withExercise,
-  kind = 'actors',
+  kind = LIBRARY_HOME_KIND,
 }: {
   withExercise: boolean
   kind?: LibraryKind
@@ -47,7 +53,7 @@ export function LibrarySection({
           label={t('templates.title')}
           items={LIBRARY_KINDS.map((k) => ({
             key: k,
-            to: `${base}${k === 'actors' ? '' : `/${k}`}${search}`,
+            to: `${base}${k === LIBRARY_HOME_KIND ? '' : `/${k}`}${search}`,
             label: t(`templates.${k}.title`),
             current: k === kind,
           }))}

@@ -75,6 +75,8 @@ from app.schemas.scenario import (
     ScenarioDocument,
     ScenarioExercise,
     ScenarioExpectedAction,
+    ScenarioFacets,
+    ScenarioFacetTag,
     ScenarioFile,
     ScenarioImage,
     ScenarioInject,
@@ -551,6 +553,38 @@ def counts(doc: ScenarioDocument) -> ScenarioCounts:
         tags=len(doc.tags),
         images=len(doc.images),
         files=len(doc.files),
+    )
+
+
+def facets(doc: ScenarioDocument) -> ScenarioFacets:
+    """What a library shows to choose between scenarios."""
+    tags = []
+    for tag in doc.tags:
+        known = (
+            TAG_CATALOG_BY_ID.get(tag.origin_id or "") if tag.origin == ActorOrigin.SYSTEM else None
+        )
+        tags.append(
+            ScenarioFacetTag(
+                id=known.id if known else None,
+                group=known.group if known else None,
+                name=tag.name,
+                color=tag.color,
+                custom_hex=tag.custom_hex,
+            )
+        )
+    injects = doc.msel.injects if doc.msel else []
+    return ScenarioFacets(
+        duration_minutes=doc.msel.duration_minutes if doc.msel else None,
+        levels=list(doc.needs.levels),
+        capabilities=list(doc.needs.capabilities),
+        regulatory_frameworks=list(doc.needs.regulatory_frameworks),
+        tags=tags,
+        polls=sum(1 for i in injects if i.format == InjectFormat.POLL),
+        discussions=sum(1 for i in injects if i.format == InjectFormat.DISCUSSION),
+        contingent=sum(1 for i in injects if i.kind == InjectKind.CONTINGENT),
+        rooms=len(doc.rooms) if doc.uses_rooms else 0,
+        meters=len(doc.msel.meters) if doc.msel else 0,
+        placeholders=len(document_variables(doc)),
     )
 
 

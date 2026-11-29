@@ -107,10 +107,10 @@ describe('ActorLibrary', () => {
     expect(await screen.findByText('Plant manager')).toBeInTheDocument()
     // Already a copy of an organization actor: nothing to save.
     expect(
-      screen.queryByRole('button', { name: "Save Regional CERT to the organization's library" }),
+      screen.queryByRole('button', { name: "Save “Regional CERT” to the organization's library" }),
     ).toBeNull()
     fireEvent.click(
-      screen.getByRole('button', { name: "Save Plant manager to the organization's library" }),
+      screen.getByRole('button', { name: "Save “Plant manager” to the organization's library" }),
     )
 
     await waitFor(() =>

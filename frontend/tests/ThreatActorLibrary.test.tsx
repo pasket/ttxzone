@@ -314,11 +314,11 @@ describe('ThreatActorLibrary', () => {
     expect(await screen.findByRole('cell', { name: /THR-02 APT28/ })).toBeInTheDocument()
     const nebula = screen.getByRole('row', { name: /THR-01 Nebula affiliate/ })
     expect(
-      within(nebula).getByRole('link', { name: 'Edit Nebula affiliate in the MSEL' }),
+      within(nebula).getByRole('link', { name: 'Edit “Nebula affiliate” in the MSEL' }),
     ).toHaveAttribute('href', '/creator/ttx-1/msel?tab=threats')
 
     fireEvent.click(
-      within(nebula).getByRole('button', { name: 'Remove Nebula affiliate from the scenario' }),
+      within(nebula).getByRole('button', { name: 'Remove “Nebula affiliate” from the scenario' }),
     )
     fireEvent.click(screen.getByRole('button', { name: 'Delete' }))
     await waitFor(() =>

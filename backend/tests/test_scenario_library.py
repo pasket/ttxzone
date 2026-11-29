@@ -308,6 +308,47 @@ def test_the_catalog_is_valid_and_bilingual(client: TestClient, designed: dict) 
     assert {i["language"] for i in items} == {"es"}
 
 
+def test_a_listed_scenario_says_what_to_choose_it_by(
+    client: TestClient, db_session: Session
+) -> None:
+    """A list tells scenarios apart without opening them: duration, levels,
+    capabilities, frameworks, tags with their TTX-Zone group and the session
+    formats used -- for TTX-Zone's and for the organization's copies."""
+    owner = _manager(client, db_session, "owner@acme.com", "Acme")
+    scenarios = f"/api/v1/organizations/{owner['organization']['id']}/scenarios"
+    items = {
+        i["id"]: i
+        for i in client.get("/api/v1/scenario-catalog", headers={"Accept-Language": "en"}).json()[
+            "items"
+        ]
+    }
+    basic = items["ransomware"]["facets"]
+    assert basic["duration_minutes"] == 170
+    assert basic["levels"] == ["strategic", "tactical"]
+    assert "crisis_decision_making" in basic["capabilities"]
+    assert basic["regulatory_frameworks"] == ["NIS2"]
+    assert {"id": "ransomware", "group": "threat"}.items() <= basic["tags"][0].items()
+    assert (basic["polls"], basic["rooms"], basic["meters"], basic["contingent"]) == (0, 0, 0, 1)
+
+    rooms = items["three-rooms-one-crisis"]["facets"]
+    assert (rooms["rooms"], rooms["polls"], rooms["meters"]) == (3, 4, 4)
+    assert rooms["placeholders"] == 7
+
+    copied = client.post(
+        scenarios, json={"system_id": "three-rooms-one-crisis"}, headers=_csrf(client)
+    )
+    assert copied.status_code == 201, copied.text
+    assert copied.json()["facets"]["rooms"] == 3
+
+    # A row stored before facets existed gets them the next time it is listed.
+    row = db_session.exec(select(OrganizationScenario)).one()
+    row.facets = {}
+    db_session.add(row)
+    db_session.commit()
+    listed = client.get(scenarios).json()["items"]
+    assert listed[0]["facets"]["polls"] == 4
+
+
 def test_the_catalog_is_written_against_the_latest_attack_release() -> None:
     """An exercise started from a scenario takes the scenario's ATT&CK
     release, so a new release means reviewing every scenario (techniques

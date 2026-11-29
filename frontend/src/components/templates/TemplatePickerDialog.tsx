@@ -2,18 +2,44 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { useApiResource } from '../../hooks/useApiResource'
-import { btnSecondary, inputBase } from '../../lib/buttonStyles'
-import type { ScenarioSource, ScenarioSummary } from '../../lib/scenarios'
+import { useScenarioSelects } from '../../hooks/useScenarioFilters'
+import { btnSecondary } from '../../lib/buttonStyles'
+import {
+  matchesScenarioFilters,
+  NO_FACETS,
+  type ScenarioFilterValues,
+  type ScenarioSource,
+  type ScenarioSummary,
+} from '../../lib/scenarios'
 import { Modal } from '../common/Modal'
 import { AvailableLanguages } from './AvailableLanguages'
+import { LibraryFilterBar } from './LibraryFilters'
 import { LibraryItemText } from './LibraryItemText'
+import { ScenarioViewDialog } from './ScenarioDialogs'
+import {
+  ScenarioAudience,
+  ScenarioDuration,
+  ScenarioFormatMarks,
+  ScenarioThemeTags,
+} from './ScenarioFacetMarks'
 
 const mutedClass = 'text-sm text-paper-ink/70 dark:text-fg-muted'
 
+const NO_FILTERS: ScenarioFilterValues = {
+  q: '',
+  theme: '',
+  capability: '',
+  level: '',
+  framework: '',
+  format: '',
+}
+
 /** New exercise -> "Choose from the library": TTX-Zone's exercise templates
- * and the organization's (enabled ones), searchable, to start a new
- * exercise from instead of from scratch. Picking one hands it to
- * `ScenarioApplyDialog`, which checks it and creates the exercise. */
+ * and the organization's (enabled ones), to start a new exercise from
+ * instead of from scratch -- with the Library's own filters and facts per
+ * template, and its sheet one click away, so the choice is made here.
+ * Picking one hands it to `ScenarioApplyDialog`, which checks it and
+ * creates the exercise. */
 export function TemplatePickerDialog({
   organizationId,
   onPick,
@@ -24,16 +50,17 @@ export function TemplatePickerDialog({
   onClose: () => void
 }) {
   const { t } = useTranslation()
-  const [query, setQuery] = useState('')
+  const [values, setValues] = useState(NO_FILTERS)
+  const [viewing, setViewing] = useState<{ url: string; source: ScenarioSource } | null>(null)
   const system = useApiResource<{ items: ScenarioSummary[] }>('/scenario-catalog')
   const organization = useApiResource<{ items: ScenarioSummary[] }>(
     `/organizations/${organizationId}/scenarios`,
   )
 
-  const needle = query.trim().toLowerCase()
-  const keep = (item: ScenarioSummary) =>
-    !needle ||
-    [item.name, item.description ?? ''].some((text) => text.toLowerCase().includes(needle))
+  const keep = (item: ScenarioSummary) => matchesScenarioFilters(item, values)
+  // A disabled template can't be copied again.
+  const enabled = (organization.data?.items ?? []).filter((item) => !item.disabled_at)
+  const selects = useScenarioSelects([...(system.data?.items ?? []), ...enabled], values)
   const groups = [
     {
       key: 'system' as const,
@@ -45,15 +72,14 @@ export function TemplatePickerDialog({
       key: 'organization' as const,
       title: t('templates.picker.groupOrganization'),
       loading: organization.loading,
-      // A disabled template can't be copied again.
-      items: (organization.data?.items ?? []).filter((item) => !item.disabled_at).filter(keep),
+      items: enabled.filter(keep),
     },
   ]
   const loading = groups.some((group) => group.loading)
   const nothing = !loading && groups.every((group) => group.items.length === 0)
 
   return (
-    <Modal titleId="template-picker-title" onClose={onClose} size="lg" align="top">
+    <Modal titleId="template-picker-title" onClose={onClose} size="xl" align="top">
       <div className="space-y-4">
         <div className="space-y-1">
           <h2
@@ -64,18 +90,14 @@ export function TemplatePickerDialog({
           </h2>
           <p className={mutedClass}>{t('templates.picker.intro')}</p>
         </div>
-        <div className="space-y-1">
-          <label htmlFor="template-picker-search" className="block text-sm font-medium">
-            {t('templates.picker.search')}
-          </label>
-          <input
-            id="template-picker-search"
-            type="search"
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            placeholder={t('templates.scenarios.filters.searchPlaceholder')}
-            className={inputBase}
-            autoComplete="off"
+        <div className="rounded-sm border border-panel-line [&>div]:border-b-0">
+          <LibraryFilterBar
+            legend={t('templates.scenarios.filters.label')}
+            searchLabel={t('templates.picker.search')}
+            searchPlaceholder={t('templates.scenarios.filters.searchPlaceholder')}
+            selects={selects}
+            values={values}
+            onChange={(key, value) => setValues((current) => ({ ...current, [key]: value }))}
           />
         </div>
         {loading && (
@@ -96,38 +118,71 @@ export function TemplatePickerDialog({
                     {group.title}
                   </h3>
                   <ul className="divide-y divide-panel-line rounded-sm border border-panel-line">
-                    {group.items.map((item) => (
-                      <li key={item.id} className="flex items-start gap-4 px-4 py-3">
-                        <div className="min-w-0 flex-1">
-                          <LibraryItemText title={item.name} description={item.description} />
-                          <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-paper-ink/60 dark:text-fg-muted">
-                            <AvailableLanguages languages={item.languages} />
-                            <span>
-                              {t('templates.picker.summary', {
-                                objectives: item.counts.objectives,
-                                phases: item.counts.phases,
-                                injects: item.counts.injects,
-                              })}
-                            </span>
+                    {group.items.map((item) => {
+                      const facets = item.facets ?? NO_FACETS
+                      const source: ScenarioSource = {
+                        source: group.key,
+                        id: item.id,
+                        name: item.name,
+                        languages: item.languages,
+                      }
+                      return (
+                        <li key={item.id} className="flex items-start gap-4 px-4 py-3">
+                          <div className="min-w-0 flex-1">
+                            <LibraryItemText title={item.name} description={item.description} />
+                            <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-paper-ink/60 dark:text-fg-muted">
+                              {item.facets ? (
+                                <>
+                                  <span className="tabular-nums">
+                                    <ScenarioDuration facets={facets} />
+                                  </span>
+                                  <span>
+                                    <ScenarioAudience facets={facets} />
+                                  </span>
+                                  <ScenarioThemeTags facets={facets} />
+                                  <ScenarioFormatMarks facets={facets} />
+                                </>
+                              ) : (
+                                <span>
+                                  {t('templates.picker.summary', {
+                                    objectives: item.counts.objectives,
+                                    phases: item.counts.phases,
+                                    injects: item.counts.injects,
+                                  })}
+                                </span>
+                              )}
+                              <AvailableLanguages languages={item.languages} />
+                            </div>
                           </div>
-                        </div>
-                        <button
-                          type="button"
-                          onClick={() =>
-                            onPick({
-                              source: group.key,
-                              id: item.id,
-                              name: item.name,
-                              languages: item.languages,
-                            })
-                          }
-                          aria-label={t('templates.picker.useLabel', { name: item.name })}
-                          className={`${btnSecondary} shrink-0`}
-                        >
-                          {t('templates.picker.use')}
-                        </button>
-                      </li>
-                    ))}
+                          <div className="flex shrink-0 items-center gap-2">
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setViewing({
+                                  url:
+                                    group.key === 'system'
+                                      ? `/scenario-catalog/${item.id}`
+                                      : `/organizations/${organizationId}/scenarios/${item.id}`,
+                                  source,
+                                })
+                              }
+                              aria-label={t('templates.scenarios.viewLabel', { name: item.name })}
+                              className={btnSecondary}
+                            >
+                              {t('templates.picker.view')}
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => onPick(source)}
+                              aria-label={t('templates.picker.useLabel', { name: item.name })}
+                              className={btnSecondary}
+                            >
+                              {t('templates.picker.use')}
+                            </button>
+                          </div>
+                        </li>
+                      )
+                    })}
                   </ul>
                 </section>
               ),
@@ -139,6 +194,17 @@ export function TemplatePickerDialog({
           </button>
         </div>
       </div>
+      {viewing && (
+        <ScenarioViewDialog
+          url={viewing.url}
+          onClose={() => setViewing(null)}
+          onUse={() => {
+            const { source } = viewing
+            setViewing(null)
+            onPick(source)
+          }}
+        />
+      )}
     </Modal>
   )
 }

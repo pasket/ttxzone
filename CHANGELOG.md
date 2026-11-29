@@ -5,7 +5,14 @@ Notable changes to TTX-Zone, by release. Versions follow [Semantic Versioning](h
 ## [Unreleased]
 
 ### Added
+- **Library**: exercise templates say what to choose them by. Each row shows the session's duration, its audience, what it is about and the formats it uses (polls, rooms, impact meters, contingent injects, discussions; "Basic" for the plain ones), and the list filters by threat, capability exercised, audience, framework and format. A template's sheet shows those facts, its story, objectives and injects by phase and what it brings, and starts a new exercise from there.
 - **Library**: the TTX-Zone exercise template "Three rooms, one crisis" (`three-rooms-one-crisis`, English and Spanish). A town hall, the regional government and a water utility share a citizen-services platform that a tampered open-source dependency opens to an attacker. Each plays in its own room, with its own inject and its own poll, then all three meet in the main room to agree one statement, notify on time and tell residents. Four polls that move four impact meters, a contingent inject for when the three answer the media separately, and seven placeholders with suggested values.
+
+### Changed
+- **Library**: it opens on exercise templates, now its first tab (then Injects, Simulated actors, Threat actors and Tags). Starting an exercise from a template is an action of its own in the row, next to View, no longer inside the Duplicate menu; so is replacing the exercise in context, and the Duplicate menu stays for what it copies (a Program Manager's copy to the organization).
+- **Button names**: a name in the middle of a button's name goes in quotes, so it reads where the name ends ("Use “Ransomware with double extortion” in a new exercise", "Bring the Players of “Blue” to the main room"); a name that closes it stays bare, and a person's name is never quoted. Every value to type as a confirmation is quoted, with the same marks throughout (“ ” in English, « » in Spanish).
+- **New exercise**: starting from an exercise template comes first on the page, above the form, and its picker has the Library's filters.
+- **Library**: the template "Black Friday eve" has a shorter name, the executive tabletop carries tags and a description that starts with its story, and "Three rooms, one crisis" no longer shares an objective title with "Town hall encrypted".
 
 ## [0.4.0] - 2026-11-27
 

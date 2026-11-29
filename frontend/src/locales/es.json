@@ -357,7 +357,7 @@
         "search": "Buscar actores",
         "searchPlaceholder": "CSIRT, prensa, aseguradora…",
         "add": "Añadir",
-        "addLabel": "Añadir {{name}} a este ejercicio",
+        "addLabel": "Añadir «{{name}}» a este ejercicio",
         "added": "Añadido",
         "noResults": "Ningún actor coincide con «{{query}}».",
         "close": "Hecho"
@@ -370,7 +370,7 @@
       "count_one": "{{count}} actor",
       "count_other": "{{count}} actores",
       "viewLabel": "Ver {{name}}",
-      "saveToOrganizationLabel": "Guardar {{name}} en la biblioteca de la organización",
+      "saveToOrganizationLabel": "Guardar «{{name}}» en la biblioteca de la organización",
       "savedToOrganization": "{{name}} guardado en la biblioteca de la organización"
     },
     "threats": {
@@ -428,8 +428,8 @@
       "exerciseEmpty": "El escenario de este ejercicio aún no tiene actores de amenaza.",
       "openScenario": "Ir al escenario",
       "addedToExercise": "{{name}} añadido al escenario de este ejercicio",
-      "editInScenario": "Editar {{name}} en el MSEL",
-      "removeFromExercise": "Quitar {{name}} del escenario",
+      "editInScenario": "Editar «{{name}}» en el MSEL",
+      "removeFromExercise": "Quitar «{{name}}» del escenario",
       "removeWarning": "Sale del escenario de este ejercicio; sus injects conservan sus técnicas, sin atribuir a nadie hasta que elijas otro actor.",
       "filters": {
         "label": "Filtrar actores de amenaza",
@@ -445,7 +445,7 @@
       "exercised": "lo ejercita un inject",
       "notModified": "Sin modificar desde que se copió.",
       "lastModified": "Última modificación: {{date}}.",
-      "saveToOrganizationLabel": "Guardar {{name}} en la biblioteca de la organización",
+      "saveToOrganizationLabel": "Guardar «{{name}}» en la biblioteca de la organización",
       "savedToOrganization": "{{name}} guardado en la biblioteca de la organización"
     },
     "injects": {
@@ -546,7 +546,7 @@
       "copiedToExercise": "«{{name}}» añadido al MSEL como {{code}}",
       "editLabel": "Editar {{name}}",
       "editTitle": "Editar «{{name}}»",
-      "editInMsel": "Editar {{name}} en el MSEL",
+      "editInMsel": "Editar «{{name}}» en el MSEL",
       "deleteLabel": "Borrar {{name}}",
       "deleteTitle": "¿Borrar «{{name}}»?",
       "deleteOrganizationWarning": "Sale de la biblioteca de tu organización. Los ejercicios que ya lo usan conservan su copia.",
@@ -644,7 +644,7 @@
         "files_one": "{{count}} archivo",
         "files_other": "{{count}} archivos"
       },
-      "saveToOrganizationLabel": "Guardar {{name}} en la biblioteca de la organización",
+      "saveToOrganizationLabel": "Guardar «{{name}}» en la biblioteca de la organización",
       "savedToOrganization": "{{name}} guardado en la biblioteca de la organización"
     },
     "tags": {
@@ -733,7 +733,7 @@
     },
     "scenarios": {
       "title": "Plantillas de ejercicio",
-      "intro": "Ejercicios completos listos para reutilizar: la definición, el análisis de necesidades y el MSEL, con los actores, actores de amenaza, injects y etiquetas propios del ejercicio. Nunca se copian personas, aprobaciones ni fechas: complétalas después de copiar. Compártelos con otros equipos como archivo .ttx.md.",
+      "intro": "Ejercicios completos listos para adaptar: el análisis de necesidades, los objetivos y el MSEL, con sus actores simulados, actores de amenaza, injects y etiquetas. La forma más rápida de empezar: elige una por lo que quieres ejercitar y por quién juega; su ambientación (un hospital, una planta, un ayuntamiento) es un ejemplo que puedes cambiar. Nunca se copian personas, aprobaciones ni fechas: complétalas después de copiar. Compártelas con otros equipos como archivo .ttx.md.",
       "count_one": "{{count}} plantilla",
       "count_other": "{{count}} plantillas",
       "systemDescription": "Las plantillas de ejercicio propias de TTX-Zone. De solo lectura: copia una para adaptarla.",
@@ -745,11 +745,25 @@
       "organizationForbidden": "Solo los Responsables del Programa de Ejercicios y los Planificadores de tu organización pueden ver sus plantillas de ejercicio.",
       "filters": {
         "label": "Filtrar plantillas",
-        "searchPlaceholder": "Nombre o descripción…"
+        "searchPlaceholder": "Nombre, descripción o etiqueta…",
+        "theme": "Temática",
+        "allThemes": "Cualquier amenaza",
+        "capability": "Capacidad que se ejercita",
+        "allCapabilities": "Cualquier capacidad",
+        "level": "Público",
+        "allLevels": "Cualquier nivel",
+        "framework": "Normativa",
+        "allFrameworks": "Cualquier normativa",
+        "format": "Formato",
+        "allFormats": "Cualquier formato"
       },
       "columns": {
         "scenario": "Plantilla",
-        "availableIn": "Disponible en"
+        "availableIn": "Disponible en",
+        "duration": "Duración",
+        "audience": "Público",
+        "theme": "Temática",
+        "format": "Formato"
       },
       "languages": {
         "en": "Inglés",
@@ -837,8 +851,6 @@
       "playedNote": "No se puede sustituir: sus sesiones conservan el diseño que se ejecutó. Usa un ejercicio nuevo.",
       "fromLibrary": "Para usar una plantilla de la biblioteca, elígela en",
       "fromLibraryOr": "o",
-      "toNewExercise": "A un ejercicio nuevo",
-      "replaceExercise": "Sustituir este ejercicio…",
       "newExerciseTitle": "Ejercicio nuevo desde {{name}}",
       "newExerciseFileTitle": "Ejercicio nuevo desde un archivo",
       "newExerciseIntro": "Elige un archivo .ttx.md. Primero se comprueba; ninguno de tus ejercicios cambia.",
@@ -855,7 +867,58 @@
         "later": "Nada de esto es definitivo. Lo que dejes en blanco se queda como {marcador}, y Creator → MSEL → Revisión los lista para rellenarlos juntos más adelante. Todos los textos del ejercicio se pueden editar después de crearlo.",
         "used_one": "usado una vez",
         "used_other": "usado {{count}} veces"
-      }
+      },
+      "formats": {
+        "basic": "Básica",
+        "polls_one": "{{count}} encuesta",
+        "polls_other": "{{count}} encuestas",
+        "rooms_one": "{{count}} sala",
+        "rooms_other": "{{count}} salas",
+        "meters_one": "{{count}} medidor de impacto",
+        "meters_other": "{{count}} medidores de impacto",
+        "contingent_one": "{{count}} contingente",
+        "contingent_other": "{{count}} contingentes",
+        "discussions_one": "{{count}} discusión",
+        "discussions_other": "{{count}} discusiones"
+      },
+      "formatOptions": {
+        "basic": "Básica: sin encuestas, salas ni medidores",
+        "polls": "Con encuestas",
+        "rooms": "En varias salas",
+        "meters": "Con medidores de impacto",
+        "contingent": "Con injects contingentes",
+        "discussions": "Con discusiones"
+      },
+      "minutes_one": "{{count}} min",
+      "minutes_other": "{{count}} min",
+      "useLabel": "Usar «{{name}}» en un ejercicio nuevo",
+      "view": {
+        "duration": "Duración",
+        "durationValue": "{{minutes}} min de sesión",
+        "durationCompressed": "{{minutes}} min de sesión · tiempo del escenario ×{{compression}}",
+        "audience": "Público",
+        "frameworks": "Normativa",
+        "capabilities": "Capacidades que se ejercitan",
+        "theme": "Temática",
+        "format": "Formato",
+        "holds": "Qué trae",
+        "story": "La historia",
+        "setting": "La ambientación es un ejemplo: la organización, su sector y los nombres están para cambiarlos.",
+        "cast": "Actores simulados",
+        "threatActors": "Actores de amenaza",
+        "rooms": "Salas",
+        "placeholders_one": "Te pide {{count}} valor al copiarla (nombres, lugares, cifras); lo que dejes en blanco se puede completar después.",
+        "placeholders_other": "Te pide {{count}} valores al copiarla (nombres, lugares, cifras); lo que dejes en blanco se puede completar después.",
+        "poll": "encuesta",
+        "discussion": "discusión",
+        "inRooms": "salas: {{rooms}}",
+        "useInNewExercise": "Usar en un ejercicio nuevo",
+        "copyToOrganization": "Copiar a mi organización",
+        "copyToOrganizationIn": "Copiar a mi organización · {{language}}",
+        "pieces": "Una vez copiada, sus injects, actores simulados, actores de amenaza y etiquetas son del ejercicio: cámbialos allí o reutilízalos de uno en uno desde Biblioteca → Este ejercicio."
+      },
+      "replaceLabel": "Sustituir «{{exercise}}» por «{{name}}»…",
+      "replaceLabelUnnamed": "Sustituir este ejercicio por «{{name}}»…"
     },
     "variables": {
       "suggestedHint": "La plantilla sugiere valores que encajan con su historia.",
@@ -876,7 +939,8 @@
       "groupOrganization": "Mi organización",
       "summary": "{{objectives}} objetivos · {{phases}} fases · {{injects}} injects",
       "use": "Usar",
-      "useLabel": "Usar {{name}}"
+      "useLabel": "Usar {{name}}",
+      "view": "Ver"
     }
   },
   "creator": {
@@ -1089,9 +1153,11 @@
       "tagsHint": "Marca las etiquetas que lleva este ejercicio. Son etiquetas propias del ejercicio: cópialas de TTX-Zone o de tu organización, o créalas, en la Biblioteca.",
       "noTagsYet": "Este ejercicio aún no tiene etiquetas.",
       "fromTemplate": {
-        "intro": "O empieza desde una plantilla de ejercicio:",
+        "title": "Empieza desde una plantilla de ejercicio",
+        "description": "Un ejercicio completo para adaptar en vez de uno vacío: análisis de necesidades, objetivos, MSEL, actores simulados e injects. Elige por lo que quieres ejercitar y por quién juega; la ambientación de cada historia es un ejemplo que puedes cambiar.",
         "choose": "Elegir de la biblioteca",
-        "import": "Importar un archivo .ttx.md"
+        "import": "Importar un archivo .ttx.md",
+        "scratch": "O empieza desde cero"
       }
     },
     "dashboard": {
@@ -1768,7 +1834,7 @@
     "planningTeam": {
       "title": "Equipo de planificación y control",
       "youSuffix": "(tú)",
-      "removeConfirmLabel": "Escribe {{name}} para confirmar",
+      "removeConfirmLabel": "Escribe «{{name}}» para confirmar",
       "leadBadge": "Lead Planner",
       "leadDescription": "El Lead Planner coordina al equipo y controla el calendario y los entregables.",
       "makeLeadLabel": "Nombrar a {{name}} Lead Planner",
@@ -2525,11 +2591,11 @@
         "fromLibrary": "Añadir desde la biblioteca",
         "newUnknown": "Nuevo actor desconocido",
         "pickerTitle": "Añadir actores de amenaza desde la biblioteca",
-        "addLabel": "Añadir {{name}} al escenario",
+        "addLabel": "Añadir «{{name}}» al escenario",
         "empty": "No hay actores de amenaza: no pasa nada si el escenario no necesita ninguno. Sin ninguno, los injects solo pueden ser ruido o no tener ATT&CK.",
         "unknown": "Actor desconocido",
         "editLabel": "Editar {{name}}",
-        "removeLabel": "Quitar {{name}} del escenario",
+        "removeLabel": "Quitar «{{name}}» del escenario",
         "groupNotInRelease": "{{group}} aún no es un grupo de ATT&CK v{{version}}: se añade como actor desconocido, con su nombre. Actualiza la versión de ATT&CK del MSEL para mantenerlo como grupo de MITRE.",
         "injects_one": "{{count}} inject",
         "injects_other": "{{count}} injects",
@@ -2547,8 +2613,8 @@
         "noTechniques": "Aún no has elegido técnicas.",
         "chooseTechniques": "Elegir técnicas…",
         "editTechniques": "Editar técnicas…",
-        "chooseTechniquesLabel": "Elegir las técnicas de {{name}} para el escenario",
-        "editTechniquesLabel": "Editar las técnicas de {{name}} para el escenario",
+        "chooseTechniquesLabel": "Elegir las técnicas de «{{name}}» para el escenario",
+        "editTechniquesLabel": "Editar las técnicas de «{{name}}» para el escenario",
         "formTechniques_one": "{{count}} técnica para el escenario",
         "formTechniques_other": "{{count}} técnicas para el escenario"
       },
@@ -3637,14 +3703,14 @@
       "deleteOrganizationLabel": "Borrar {{name}}",
       "deleteTitle": "Borrar organización",
       "deleteWarning": "Esto borra permanentemente {{name}} y todo su contenido: ejercicios, invitaciones, etiquetas y el acceso de todos sus miembros. Esta acción no se puede deshacer.",
-      "deleteConfirmLabel": "Escribe “{{name}}” para confirmar",
+      "deleteConfirmLabel": "Escribe «{{name}}» para confirmar",
       "deleteSubmit": "Borrar organización",
       "programManagers": {
         "lastOneHint": "Una organización necesita al menos un Responsable del Programa de Ejercicios. Añade otro antes de quitar este.",
         "removeTitle": "Quitar Responsable del Programa de Ejercicios",
         "removeWarning": "{{name}} perderá el acceso de administración a {{organization}}. Su cuenta sigue activa.",
         "removeSelfWarning": "Perderás el acceso de administración a {{organization}} en cuanto confirmes.",
-        "removeConfirmLabel": "Escribe {{name}} para confirmar",
+        "removeConfirmLabel": "Escribe «{{name}}» para confirmar",
         "removeSubmit": "Quitar Responsable del Programa de Ejercicios",
         "removedToast": "Responsable del Programa de Ejercicios quitado"
       },
@@ -4101,7 +4167,7 @@
         "blockedPlanner": "Eres su único Planificador de Ejercicios: añade antes a otra persona a su equipo.",
         "blockedController": "Eres su único Controlador: añade antes a otra persona a su equipo.",
         "leadLabel": "Nuevo Lead Planner",
-        "confirmLabel": "Escribe “{{organization}}” para confirmar",
+        "confirmLabel": "Escribe «{{organization}}» para confirmar",
         "submit": "Salir de la organización",
         "left": "Has salido de {{organization}}"
       },
@@ -4483,8 +4549,8 @@
         "split": "{{room}} en la sala · {{main}} en la principal",
         "toMain": "→ Principal",
         "toRoom": "← A su sala",
-        "roomToMainLabel": "Traer a los Jugadores de {{name}} a la sala principal",
-        "roomBackLabel": "Devolver a los Jugadores de {{name}} a su sala",
+        "roomToMainLabel": "Traer a los Jugadores de «{{name}}» a la sala principal",
+        "roomBackLabel": "Devolver a los Jugadores de «{{name}}» a su sala",
         "playerToMainLabel": "Traer a {{name}} a la sala principal",
         "playerBackLabel": "Devolver a {{name}} a su sala",
         "whoIsWhere_one": "{{count}} Jugador: quién está dónde",
@@ -5040,7 +5106,7 @@
       "delete": {
         "title": "Borrar organización",
         "warning": "Esto borra permanentemente {{name}} y todo su contenido: ejercicios, biblioteca, invitaciones, etiquetas y el acceso de todos sus miembros. Esta acción no se puede deshacer.",
-        "confirmLabel": "Escribe “{{name}}” para confirmar",
+        "confirmLabel": "Escribe «{{name}}» para confirmar",
         "submit": "Borrar organización",
         "deleted": "Organización borrada"
       },
@@ -5093,7 +5159,7 @@
         "warning": "{{name}} no podrá iniciar sesión en esta plataforma y sus sesiones abiertas se cierran ahora. No se borra nada: sus roles, ejercicios, notas y valoraciones se mantienen, y puedes reactivar la cuenta cuando quieras.",
         "orphaned_one": "Esta organización se queda sin Responsable del Programa de Ejercicios activo. Nombra otro desde Editar en Organizaciones:",
         "orphaned_other": "Estas organizaciones se quedan sin Responsable del Programa de Ejercicios activo. Nombra otro para cada una desde Editar en Organizaciones:",
-        "confirmLabel": "Escribe {{email}} para confirmar",
+        "confirmLabel": "Escribe «{{email}}» para confirmar",
         "submit": "Suspender cuenta",
         "suspended": "{{email}} suspendida"
       },
@@ -5102,7 +5168,7 @@
         "title": "Hacer administrador de la instancia",
         "warning": "{{name}} administrará esta instancia como tú: sus organizaciones, todas sus cuentas, sus documentos legales y su regla de tenencia. Tendrá que configurar la autenticación en dos pasos antes de poder entrar en Administración de la instancia.",
         "check": "Comprueba que es la persona correcta antes de confirmar:",
-        "confirmLabel": "Escribe {{email}} para confirmar",
+        "confirmLabel": "Escribe «{{email}}» para confirmar",
         "submit": "Hacer administrador de la instancia",
         "granted": "{{email}} ya es administrador de la instancia"
       },
@@ -5127,8 +5193,8 @@
         },
         "andMore_one": "y {{count}} más",
         "andMore_other": "y {{count}} más",
-        "confirmLabel_one": "Escribe {{count}} para confirmar",
-        "confirmLabel_other": "Escribe {{count}} para confirmar",
+        "confirmLabel_one": "Escribe «{{count}}» para confirmar",
+        "confirmLabel_other": "Escribe «{{count}}» para confirmar",
         "done": {
           "suspend_one": "{{count}} cuenta suspendida",
           "suspend_other": "{{count}} cuentas suspendidas",
@@ -5231,7 +5297,7 @@
       "revoke": {
         "title": "Retirar administrador de la instancia",
         "warning": "{{name}} dejará de poder entrar en Administración de la instancia. Sus roles en las organizaciones no cambian.",
-        "confirmLabel": "Escribe {{email}} para confirmar",
+        "confirmLabel": "Escribe «{{email}}» para confirmar",
         "submit": "Retirar",
         "revoked": "{{email}} ya no es administrador de la instancia"
       }

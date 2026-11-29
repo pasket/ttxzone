@@ -77,13 +77,17 @@ function stubApi() {
 }
 
 describe('New exercise from an exercise template', () => {
-  it('offers it as a secondary way in, next to the form', () => {
+  it('offers it first, as a way in of its own, above the form', () => {
     stubApi()
     render(<CreatorExerciseCreateSection />)
-    expect(screen.getByText(/Or start from an exercise template/)).toBeInTheDocument()
+    const template = screen.getByRole('heading', { name: 'Start from an exercise template' })
+    const scratch = screen.getByText('Or start from scratch')
+    expect(
+      template.compareDocumentPosition(scratch) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy()
     expect(screen.getByRole('button', { name: 'Choose from the library' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Import a .ttx.md file' })).toBeInTheDocument()
-    // The form stays the main path.
+    // The form is still there, for an exercise from scratch.
     expect(screen.getByRole('button', { name: 'Create exercise' })).toBeInTheDocument()
   })
 

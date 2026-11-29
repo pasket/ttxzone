@@ -2,13 +2,13 @@
 format: "ttx-zone.scenario"
 format_version: 9
 language: "es"
-title: "Víspera del Black Friday: continuidad de las operaciones ante la caída de un tercero crítico"
+title: "Víspera del Black Friday: cae un proveedor crítico"
 exported_at: "2026-11-14T00:00:00+00:00"
 generator: "ttx-zone"
 attack_version: "20.1"
 ---
 
-# Víspera del Black Friday: continuidad de las operaciones ante la caída de un tercero crítico
+# Víspera del Black Friday: cae un proveedor crítico
 
 En la víspera del Black Friday, una caída global del proveedor de la suite de productividad deja a un grupo de moda sin correo, chat, calendarios ni archivos compartidos durante más de un día. La web sigue vendiendo. El comité, presidido por el negocio, decide qué lanza, cómo sirve y atiende a los clientes y qué alternativas tenía preparadas o tiene que improvisar.
 
@@ -162,7 +162,7 @@ Sábado, 10:00. El proveedor da el servicio por restablecido. El Consejo quiere 
   "language": "es",
   "exported_at": "2026-11-14T00:00:00Z",
   "exercise": {
-    "name": "Víspera del Black Friday: continuidad de las operaciones ante la caída de un tercero crítico",
+    "name": "Víspera del Black Friday: cae un proveedor crítico",
     "description": "En la víspera del Black Friday, una caída global del proveedor de la suite de productividad deja a un grupo de moda sin correo, chat, calendarios ni archivos compartidos durante más de un día. La web sigue vendiendo. El comité, presidido por el negocio, decide qué lanza, cómo sirve y atiende a los clientes y qué alternativas tenía preparadas o tiene que improvisar."
   },
   "needs": {

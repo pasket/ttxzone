@@ -1048,7 +1048,7 @@ describe('CreatorMselSection', () => {
     const picker = screen.getByRole('dialog', { name: 'Add threat actors from the library' })
     fireEvent.change(within(picker).getByRole('searchbox'), { target: { value: 'electrum' } })
     fireEvent.click(
-      await within(picker).findByRole('button', { name: 'Add Sandworm Team to the scenario' }),
+      await within(picker).findByRole('button', { name: 'Add “Sandworm Team” to the scenario' }),
     )
     fireEvent.click(within(picker).getByRole('button', { name: 'Done' }))
 
@@ -1472,7 +1472,7 @@ describe('CreatorMselSection', () => {
     fireEvent.click(within(dialog).getByRole('button', { name: 'Add from the library' }))
     const picker = screen.getByRole('dialog', { name: 'Add actors from the library' })
     fireEvent.click(
-      await within(picker).findByRole('button', { name: 'Add Cyber insurer to this exercise' }),
+      await within(picker).findByRole('button', { name: 'Add “Cyber insurer” to this exercise' }),
     )
     // Escape closes the picker, not the inject dialog it was opened from.
     fireEvent.keyDown(picker, { key: 'Escape' })

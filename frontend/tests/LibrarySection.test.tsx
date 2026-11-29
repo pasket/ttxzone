@@ -167,14 +167,24 @@ describe('LibrarySection — injects', () => {
     expect(screen.getByText(/Generic injects that come with TTX-Zone/)).toBeInTheDocument()
   })
 
-  it('lists the kinds in tab order, tags last', () => {
+  it('lists the kinds in tab order: exercise templates first, tags last', () => {
     renderInjects(true)
-    const tabs = screen.getByRole('navigation', { name: 'Library' })
-    expect(
-      within(tabs)
-        .getAllByRole('link')
-        .map((link) => link.textContent),
-    ).toEqual(['Simulated actors', 'Threat actors', 'Injects', 'Exercise templates', 'Tags'])
+    const links = within(screen.getByRole('navigation', { name: 'Library' })).getAllByRole('link')
+    expect(links.map((link) => link.textContent)).toEqual([
+      'Exercise templates',
+      'Injects',
+      'Simulated actors',
+      'Threat actors',
+      'Tags',
+    ])
+    // Exercise templates are the Library's own page; the rest hang under it.
+    expect(links.map((link) => link.getAttribute('href'))).toEqual([
+      '/creator/ttx-1/library',
+      '/creator/ttx-1/library/injects',
+      '/creator/ttx-1/library/actors',
+      '/creator/ttx-1/library/threats',
+      '/creator/ttx-1/library/tags',
+    ])
   })
 
   it('opens a catalog inject from its View action, not from its title', async () => {

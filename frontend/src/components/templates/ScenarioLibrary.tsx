@@ -4,8 +4,8 @@ import { useTranslation } from 'react-i18next'
 import { useApiDownload } from '../../hooks/useApiDownload'
 import { useApiResource } from '../../hooks/useApiResource'
 import { useAuth } from '../../hooks/useAuth'
-import { useLibraryFilters } from '../../hooks/useLibraryFilters'
 import { useLibraryLevelParam } from '../../hooks/useLibraryLevelParam'
+import { useScenarioFilters } from '../../hooks/useScenarioFilters'
 import { useToast } from '../../hooks/useToast'
 import { API_BASE, apiFetch, ApiError } from '../../lib/api'
 import {
@@ -18,8 +18,6 @@ import {
 import { libraryEmptyClass, libraryLevels, type LibraryPermissions } from '../../lib/libraryLevels'
 import {
   panelMainTh,
-  panelNumTd,
-  panelNumTh,
   panelTableHeadRow,
   panelTbody,
   panelTd,
@@ -27,7 +25,7 @@ import {
   panelTr,
 } from '../../lib/panelStyles'
 import type { ExerciseScenario, ScenarioSource, ScenarioSummary } from '../../lib/scenarios'
-import { SCENARIO_COUNT_KEYS } from '../../lib/scenarios'
+import { NO_FACETS, SCENARIO_COUNT_KEYS } from '../../lib/scenarios'
 import { EditButton } from '../common/EditButton'
 import { HelpText } from '../common/HelpText'
 import { IconButton } from '../common/IconButton'
@@ -42,6 +40,12 @@ import { DisabledBadge, EnableButton } from './LibraryItemState'
 import { LibraryItemText } from './LibraryItemText'
 import { LibraryLevelSwitch } from './LibraryLevelSwitch'
 import {
+  ScenarioAudience,
+  ScenarioDuration,
+  ScenarioFormatMarks,
+  ScenarioThemeTags,
+} from './ScenarioFacetMarks'
+import {
   ScenarioApplyDialog,
   ScenarioEditDialog,
   ScenarioFromExerciseDialog,
@@ -49,11 +53,45 @@ import {
   ScenarioViewDialog,
 } from './ScenarioDialogs'
 
-/** What a scenario's row counts: the rest is in its View. */
-const SCENARIO_TABLE_COUNTS = ['objectives', 'phases', 'injects'] as const
-
 const actionHeadingClass = 'text-sm font-semibold'
 const actionTextClass = 'text-sm text-pretty text-paper-ink/70 dark:text-fg-muted'
+
+/** A page with a plus: a new exercise made from the template. */
+function NewExerciseIcon() {
+  return (
+    <svg
+      className="h-4 w-4"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
+      <path d="M14 3v5h5M12 11v6M9 14h6" />
+    </svg>
+  )
+}
+
+/** Two arrows swapping places: the exercise's content for the template's. */
+function ReplaceIcon() {
+  return (
+    <svg
+      className="h-4 w-4"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4" />
+    </svg>
+  )
+}
 
 export function DownloadIcon() {
   return (
@@ -95,6 +133,10 @@ export function ScenarioLibrary({
   const { activeTtx, ttxList } = useAuth()
   const download = useApiDownload()
   const tabs = libraryLevels(ttxId !== null)
+  /** The exercise in context, by name: what an action on it says it touches. */
+  const exerciseName =
+    (activeTtx?.id === ttxId ? activeTtx?.name : ttxList.find((ttx) => ttx.id === ttxId)?.name) ??
+    ''
   const [tab, setTab] = useLibraryLevelParam(tabs)
 
   const system = useApiResource<{ items: ScenarioSummary[] }>('/scenario-catalog')
@@ -104,13 +146,17 @@ export function ScenarioLibrary({
     ttxId && tab === 'exercise' ? `/ttx/${ttxId}/scenario` : null,
   )
 
-  const filter = useLibraryFilters([] as const)
-  const keep = (item: ScenarioSummary) =>
-    !filter.query ||
-    [item.name, item.description ?? ''].some((text) => text.toLowerCase().includes(filter.query))
+  // The filters offer what the level on show holds.
+  const filter = useScenarioFilters(
+    (tab === 'organization' ? organization.data?.items : system.data?.items) ?? [],
+  )
+  const keep = filter.keep
   const count = (n: number) => t('templates.scenarios.count', { count: n })
 
-  const [viewing, setViewing] = useState<string | null>(null)
+  const [viewing, setViewing] = useState<{
+    item: ScenarioSummary
+    level: 'system' | 'organization'
+  } | null>(null)
   const [editing, setEditing] = useState<ScenarioSummary | null>(null)
   const [deleting, setDeleting] = useState<ScenarioSummary | null>(null)
   /** A scenario (or a file) on its way into an exercise: `replace` the one
@@ -164,7 +210,7 @@ export function ScenarioLibrary({
       legend={t('templates.scenarios.filters.label')}
       searchLabel={t('templates.filters.search')}
       searchPlaceholder={t('templates.scenarios.filters.searchPlaceholder')}
-      selects={[]}
+      selects={filter.selects}
       values={filter.values}
       onChange={(key, value) => filter.set({ [key]: value })}
     />
@@ -174,13 +220,14 @@ export function ScenarioLibrary({
       <tr className={panelTableHeadRow}>
         <th className={panelMainTh}>{t('templates.scenarios.columns.scenario')}</th>
         <th className={`${panelTh} whitespace-nowrap`}>
+          {t('templates.scenarios.columns.duration')}
+        </th>
+        <th className={panelTh}>{t('templates.scenarios.columns.audience')}</th>
+        <th className={`${panelTh} min-w-40`}>{t('templates.scenarios.columns.theme')}</th>
+        <th className={`${panelTh} min-w-56`}>{t('templates.scenarios.columns.format')}</th>
+        <th className={`${panelTh} whitespace-nowrap`}>
           {t('templates.scenarios.columns.availableIn')}
         </th>
-        {SCENARIO_TABLE_COUNTS.map((key) => (
-          <th key={key} className={panelNumTh}>
-            {t(`templates.scenarios.counts.${key}`)}
-          </th>
-        ))}
         {extra.map((label) => (
           <th key={label} className={panelTh}>
             {label}
@@ -190,21 +237,52 @@ export function ScenarioLibrary({
       </tr>
     </thead>
   )
-  const cells = (item: ScenarioSummary) => (
-    <>
-      <td className={panelTd}>
-        <LibraryItemText title={item.name} description={item.description} />
-      </td>
-      <td className={`${panelTd} text-sm whitespace-nowrap`}>
-        <AvailableLanguages languages={item.languages} />
-      </td>
-      {SCENARIO_TABLE_COUNTS.map((key) => (
-        <td key={key} className={panelNumTd}>
-          {item.counts[key]}
+  const cells = (item: ScenarioSummary) => {
+    const facets = item.facets ?? NO_FACETS
+    return (
+      <>
+        <td className={panelTd}>
+          <LibraryItemText title={item.name} description={item.description} />
         </td>
-      ))}
-    </>
-  )
+        <td className={`${panelTd} text-sm whitespace-nowrap tabular-nums`}>
+          <ScenarioDuration facets={facets} />
+        </td>
+        <td className={`${panelTd} text-sm whitespace-nowrap`}>
+          <ScenarioAudience facets={facets} />
+        </td>
+        <td className={panelTd}>
+          <ScenarioThemeTags facets={facets} />
+        </td>
+        <td className={panelTd}>
+          <ScenarioFormatMarks facets={facets} />
+        </td>
+        <td className={`${panelTd} text-sm whitespace-nowrap`}>
+          <AvailableLanguages languages={item.languages} />
+        </td>
+      </>
+    )
+  }
+  /** The row's own action for whoever designs exercises: a template is
+   * there to start an exercise from, so that isn't left inside a menu. An
+   * icon like the row's other actions, right after View. */
+  const startButton = (item: ScenarioSummary, level: 'system' | 'organization') =>
+    permissions.toExercise && (
+      <button
+        type="button"
+        onClick={() => setApplying({ replace: false, library: librarySource(item, level) })}
+        aria-label={t('templates.scenarios.useLabel', { name: item.name })}
+        title={t('templates.scenarios.useLabel', { name: item.name })}
+        className={btnNeutralIconGhost}
+      >
+        <NewExerciseIcon />
+      </button>
+    )
+  const librarySource = (item: ScenarioSummary, level: 'system' | 'organization') => ({
+    source: level,
+    id: item.id,
+    name: item.name,
+    languages: item.languages,
+  })
   const exportLink = (url: string, name: string) => (
     <a
       href={`${API_BASE}${url}`}
@@ -217,38 +295,49 @@ export function ScenarioLibrary({
       <DownloadIcon />
     </a>
   )
+  /** Copies and overwrites, apart from the row's own action: a Program
+   * Manager duplicates into the organization's library (a menu, one entry
+   * per language); an Exercise Planner with an exercise in context can
+   * replace it with the template -- an action of its own, since it copies
+   * nothing: it is checked, then confirmed by typing the exercise's name. */
   const duplicateMenu = (
     item: ScenarioSummary,
     level: 'system' | 'organization',
     toExercise = true,
   ) => {
-    const library = { source: level, id: item.id, name: item.name, languages: item.languages }
+    // The exercise it overwrites, by name: "this exercise" is far from the row.
+    const replaceLabel = exerciseName
+      ? t('templates.scenarios.replaceLabel', { exercise: exerciseName, name: item.name })
+      : t('templates.scenarios.replaceLabelUnnamed', { name: item.name })
     return (
-      <DuplicateMenu
-        label={t('templates.scenarios.duplicateLabel', { name: item.name })}
-        toOrganization={t('templates.actors.toOrganization')}
-        toExercise={t('templates.scenarios.replaceExercise')}
-        newExercise={
-          permissions.toExercise && toExercise
-            ? {
-                label: t('templates.scenarios.toNewExercise'),
-                onPick: () => setApplying({ replace: false, library }),
-              }
-            : undefined
-        }
-        showOrganization={permissions.toOrganization}
-        showExercise={permissions.toExercise && toExercise && ttxId !== null}
-        languages={level === 'system' ? item.languages : undefined}
-        onPick={(target, language) =>
-          target === 'exercise'
-            ? setApplying({ replace: true, library })
-            : void duplicateToOrganization(
-                level === 'system'
-                  ? { system_id: item.id, ...(language ? { language } : {}) }
-                  : { organization_scenario_id: item.id },
-              )
-        }
-      />
+      <>
+        {permissions.toExercise && toExercise && ttxId !== null && (
+          <button
+            type="button"
+            onClick={() => setApplying({ replace: true, library: librarySource(item, level) })}
+            aria-label={replaceLabel}
+            title={replaceLabel}
+            className={btnNeutralIconGhost}
+          >
+            <ReplaceIcon />
+          </button>
+        )}
+        <DuplicateMenu
+          label={t('templates.scenarios.duplicateLabel', { name: item.name })}
+          toOrganization={t('templates.actors.toOrganization')}
+          toExercise=""
+          showOrganization={permissions.toOrganization}
+          showExercise={false}
+          languages={level === 'system' ? item.languages : undefined}
+          onPick={(_target, language) =>
+            void duplicateToOrganization(
+              level === 'system'
+                ? { system_id: item.id, ...(language ? { language } : {}) }
+                : { organization_scenario_id: item.id },
+            )
+          }
+        />
+      </>
     )
   }
 
@@ -284,8 +373,9 @@ export function ScenarioLibrary({
                       <div className={libraryActionsCellClass}>
                         <ViewButton
                           label={t('templates.scenarios.viewLabel', { name: item.name })}
-                          onClick={() => setViewing(`/scenario-catalog/${item.id}`)}
+                          onClick={() => setViewing({ item, level: 'system' })}
                         />
+                        {startButton(item, 'system')}
                         {duplicateMenu(item, 'system')}
                       </div>
                     </td>
@@ -374,33 +464,36 @@ export function ScenarioLibrary({
                       </td>
                       <td className={panelTd}>
                         <div className={libraryActionsCellClass}>
-                          {manage ? (
-                            <EditButton
-                              label={t('templates.scenarios.editLabel', { name: item.name })}
-                              onClick={() => setEditing(item)}
-                            />
-                          ) : (
-                            <ViewButton
-                              label={t('templates.scenarios.viewLabel', { name: item.name })}
-                              onClick={() => setViewing(url)}
-                            />
-                          )}
-                          {duplicateMenu(item, 'organization', !item.disabled_at)}
-                          {manage && (
-                            <>
-                              {exportLink(`${url}/export`, item.name)}
-                              <EnableButton
-                                item={item}
-                                url={url}
-                                name={item.name}
-                                onDone={organization.refetch}
+                          <div className="contents">
+                            {manage ? (
+                              <EditButton
+                                label={t('templates.scenarios.editLabel', { name: item.name })}
+                                onClick={() => setEditing(item)}
                               />
-                              <IconButton
-                                label={t('templates.scenarios.deleteLabel', { name: item.name })}
-                                onClick={() => setDeleting(item)}
+                            ) : (
+                              <ViewButton
+                                label={t('templates.scenarios.viewLabel', { name: item.name })}
+                                onClick={() => setViewing({ item, level: 'organization' })}
                               />
-                            </>
-                          )}
+                            )}
+                            {!item.disabled_at && startButton(item, 'organization')}
+                            {duplicateMenu(item, 'organization', !item.disabled_at)}
+                            {manage && (
+                              <>
+                                {exportLink(`${url}/export`, item.name)}
+                                <EnableButton
+                                  item={item}
+                                  url={url}
+                                  name={item.name}
+                                  onDone={organization.refetch}
+                                />
+                                <IconButton
+                                  label={t('templates.scenarios.deleteLabel', { name: item.name })}
+                                  onClick={() => setDeleting(item)}
+                                />
+                              </>
+                            )}
+                          </div>
                         </div>
                       </td>
                     </tr>
@@ -416,9 +509,7 @@ export function ScenarioLibrary({
 
   function exerciseTab() {
     const data = exercise.data
-    const name =
-      (activeTtx?.id === ttxId ? activeTtx?.name : ttxList.find((ttx) => ttx.id === ttxId)?.name) ??
-      ''
+    const name = exerciseName
     const exportUrl = `/ttx/${ttxId}/scenario/export`
     return (
       <Panel
@@ -541,7 +632,37 @@ export function ScenarioLibrary({
       {tab === 'organization' && organizationTab()}
       {tab === 'exercise' && ttxId && exerciseTab()}
 
-      {viewing && <ScenarioViewDialog url={viewing} onClose={() => setViewing(null)} />}
+      {viewing && (
+        <ScenarioViewDialog
+          url={
+            viewing.level === 'system'
+              ? `/scenario-catalog/${viewing.item.id}`
+              : `${collection}/${viewing.item.id}`
+          }
+          onClose={() => setViewing(null)}
+          onUse={
+            permissions.toExercise && !viewing.item.disabled_at
+              ? () => {
+                  setApplying({
+                    replace: false,
+                    library: librarySource(viewing.item, viewing.level),
+                  })
+                  setViewing(null)
+                }
+              : undefined
+          }
+          copyLanguages={
+            permissions.toOrganization && viewing.level === 'system'
+              ? viewing.item.languages
+              : undefined
+          }
+          onCopy={(language) => {
+            const { item } = viewing
+            setViewing(null)
+            void duplicateToOrganization({ system_id: item.id, language })
+          }}
+        />
+      )}
       {editing && (
         <ScenarioEditDialog
           url={`${collection}/${editing.id}`}

@@ -390,7 +390,7 @@ describe('Platform', () => {
     const submit = dialog.getByRole('button', { name: 'Suspend account' })
     expect(submit).toBeDisabled()
 
-    fireEvent.change(dialog.getByLabelText('Type ciso@acme.com to confirm'), {
+    fireEvent.change(dialog.getByLabelText('Type “ciso@acme.com” to confirm'), {
       target: { value: 'ciso@acme.com' },
     })
     fireEvent.click(submit)
@@ -428,7 +428,7 @@ describe('Platform', () => {
     const dialog = within(screen.getByRole('dialog'))
     const submit = dialog.getByRole('button', { name: 'Delete account' })
     expect(submit).toBeDisabled()
-    fireEvent.change(dialog.getByLabelText('Type gone@acme.com to confirm'), {
+    fireEvent.change(dialog.getByLabelText('Type “gone@acme.com” to confirm'), {
       target: { value: 'gone@acme.com' },
     })
     fireEvent.click(submit)
@@ -546,7 +546,7 @@ describe('Platform', () => {
     expect(dialog.getByText('Acme')).toBeInTheDocument()
     const submit = dialog.getByRole('button', { name: 'Make instance administrator' })
     expect(submit).toBeDisabled()
-    fireEvent.change(dialog.getByLabelText('Type ciso@acme.com to confirm'), {
+    fireEvent.change(dialog.getByLabelText('Type “ciso@acme.com” to confirm'), {
       target: { value: 'ciso@acme.com' },
     })
     fireEvent.click(submit)
@@ -589,7 +589,7 @@ describe('Platform', () => {
 
     fireEvent.click(await screen.findByRole('button', { name: 'Revoke' }))
     const dialog = within(screen.getByRole('dialog'))
-    fireEvent.change(dialog.getByLabelText('Type ciso@acme.com to confirm'), {
+    fireEvent.change(dialog.getByLabelText('Type “ciso@acme.com” to confirm'), {
       target: { value: 'ciso@acme.com' },
     })
     fireEvent.click(dialog.getByRole('button', { name: 'Revoke' }))
@@ -822,7 +822,7 @@ describe('Platform', () => {
     expect(dialog.getByText('gone@acme.com')).toBeInTheDocument()
     const submit = dialog.getByRole('button', { name: 'Suspend' })
     expect(submit).toBeDisabled()
-    fireEvent.change(dialog.getByLabelText('Type 2 to confirm'), { target: { value: '2' } })
+    fireEvent.change(dialog.getByLabelText('Type “2” to confirm'), { target: { value: '2' } })
     fireEvent.click(submit)
 
     expect(await dialog.findByText('1 account suspended')).toBeInTheDocument()
