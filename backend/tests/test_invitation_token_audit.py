@@ -193,7 +193,7 @@ def test_list_invitation_tokens_search_and_alphabetical_sort(
             json={
                 "role": "player",
                 "description": description,
-                "expires_at": "2027-01-01T00:00:00",
+                "expires_at": (datetime.now(UTC) + timedelta(days=30)).isoformat(),
                 "max_uses": 1,
             },
             headers=csrf,
@@ -228,7 +228,7 @@ def test_list_invitation_tokens_alphabetical_sort_desc(
             json={
                 "role": "player",
                 "description": description,
-                "expires_at": "2027-01-01T00:00:00",
+                "expires_at": (datetime.now(UTC) + timedelta(days=30)).isoformat(),
                 "max_uses": 1,
             },
             headers=csrf,
